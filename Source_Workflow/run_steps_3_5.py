@@ -75,6 +75,16 @@ def main():
         print(f"\nFATAL: Step 5 failed (exit {rc})", flush=True)
         sys.exit(rc)
 
+    # ── Step 5b: Dashboard ─────────────────────────────────────────────────────
+    rc = run(
+        "STEP 5b — Dashboard",
+        [python, SCRIPTS_DIR / "step5_dashboard.py",
+         "--input", run_dir / "step5_final_output.xlsx"],
+        run_dir,
+    )
+    if rc != 0:
+        print(f"\nWARNING: Dashboard generation failed (exit {rc}) — pipeline output is still valid", flush=True)
+
     print(f"\n{'=' * 62}")
     print("  PIPELINE COMPLETE")
     print(f"  Run dir: {run_dir}")
