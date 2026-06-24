@@ -1,0 +1,283 @@
+profile_version: "1.1"
+profile_date: "2026-06-23"
+
+# ── Partner Profiles ──────────────────────────────────────────────────────────
+# NACE Rev. 2 division codes (2-digit strings). All comparisons strip leading
+# zeros automatically, so "01" and "1" both match. Codes marked "# verify" are
+# reasonable best-guesses that should be confirmed against the company's actual
+# NACE 4-digit sub-class once shortlisted.
+
+partners:
+
+  briano:
+    sectors_high:
+      - "47"   # Retail trade (consumer-facing; core retail background)
+      - "21"   # Manufacture of pharmaceutical products (Pharma APIs, pain/controlled)
+      - "20"   # Manufacture of chemicals (API synthesis; upstream of Div 21) # verify scope
+      - "30"   # Manufacture of other transport equipment (shipbuilding, boats — Cruise/Nautical)
+      - "50"   # Water transport (cruise ship operations) # verify — operational side
+      - "55"   # Accommodation (HoReCa — hotels; ski resort lodging)
+      - "56"   # Food and beverage service (HoReCa — restaurants, catering)
+      - "10"   # Manufacture of food products (Food sector)
+      - "11"   # Manufacture of beverages
+      - "31"   # Manufacture of furniture (Interior Design / Furniture)
+      - "74"   # Other professional/scientific activities (Interior design, luxury design)
+      - "93"   # Sports activities and amusement/recreation (Ski industry, nautical clubs)
+      - "15"   # Manufacture of leather and related products (Luxury accessories, bags)
+      - "32"   # Other manufacturing: jewelry, watches, musical instruments (Luxury goods)
+      - "14"   # Manufacture of wearing apparel (Luxury fashion)
+
+    sectors_medium:
+      - "13"   # Textiles manufacturing (adjacent to luxury apparel)
+      - "46"   # Wholesale trade — B2B (food distribution; luxury goods supply chain)
+      - "77"   # Rental and leasing (yacht charter, ski equipment rental)
+      - "85"   # Education (sailing/ski/nautical schools)
+      - "51"   # Air transport (luxury/cruise travel adjacent) # verify
+      - "79"   # Travel agencies and tour operators (cruise, ski packages)
+      - "33"   # Repair and installation of machinery (boat servicing, ski lift maintenance)
+      - "59"   # Motion picture, video, music production (luxury event/marketing) # verify
+
+    keywords_high:
+      - "retail"
+      - "luxury"
+      - "lusso"
+      - "pharma"
+      - "pharmaceutical"
+      - "farmaceutico"
+      - "active principle"
+      - "active ingredient"
+      - "principio attivo"
+      - "opiate"
+      - "opioid"
+      - "cannabinoid"
+      - "cannabis"
+      - "cruise"
+      - "crociera"
+      - "nautical"
+      - "nautica"
+      - "sailing"
+      - "vela"
+      - "yacht"
+      - "barca"
+      - "motonautica"
+      - "horeca"
+      - "ho.re.ca"
+      - "hotel"
+      - "restaurant"
+      - "ristorante"
+      - "catering"
+      - "food"
+      - "alimentare"
+      - "furniture"
+      - "arredamento"
+      - "mobili"
+      - "interior design"
+      - "design d'interni"
+      - "ski"
+      - "sciistico"
+      - "montagna"
+      - "alpine"
+      - "snow"
+      - "gastronomy"
+      - "gastronomia"
+      - "gourmet"
+
+  pete:
+    sectors_high:
+      - "86"   # Human health activities (hospitals, surgical centres, dental practices)
+      - "32"   # Other manufacturing: medical/dental instruments (32.5), sports goods (32.3), eyewear (32.5)
+      - "26"   # Computer, electronic and optical products (medtech devices — Div 26.6; optical/eyewear — Div 26.7)
+      - "93"   # Sports activities and amusement/recreation (sport operators, clubs, academies)
+
+    sectors_medium:
+      - "21"   # Manufacture of pharmaceutical products (adjacent to medtech/healthcare)
+      - "46"   # Wholesale trade — B2B (medical supply distribution; sports goods wholesale)
+      - "33"   # Repair and installation of machinery (medical device servicing; sports equipment maintenance)
+      - "85"   # Education (sports academies, physiotherapy training) # verify scope
+      - "77"   # Rental and leasing (medical equipment rental; sports equipment rental)
+      - "87"   # Residential care (rehabilitation, physiotherapy clinics) # verify scope
+
+    keywords_high:
+      - "healthcare"
+      - "sanità"
+      - "surgical"
+      - "chirurgico"
+      - "chirurgia"
+      - "hospital"
+      - "ospedale"
+      - "clinica"
+      - "clinic"
+      - "medtech"
+      - "medical device"
+      - "dispositivo medico"
+      - "medical equipment"
+      - "apparecchiatura medica"
+      - "eyewear"
+      - "occhialeria"
+      - "occhiali"
+      - "eyecare"
+      - "ottica"
+      - "optical"
+      - "lenses"
+      - "lenti"
+      - "ophthalmic"
+      - "oftalmico"
+      - "dental"
+      - "dentale"
+      - "dentistry"
+      - "odontoiatria"
+      - "orthodontic"
+      - "ortodonzia"
+      - "implant"
+      - "impianto dentale"
+      - "sport"
+      - "sportivo"
+      - "fitness"
+      - "palestra"
+      - "gym"
+      - "athletics"
+      - "atletica"
+      - "training"
+      - "allenamento"
+
+  jp:
+    sectors_high:
+      - "17"   # Manufacture of paper and paper products (Packaging — paper/cardboard)
+      - "22"   # Manufacture of rubber and plastic products (Packaging — plastic/flexible)
+      - "36"   # Water collection, treatment and supply (Infrastructure Services)
+      - "37"   # Sewerage (Infrastructure Services)
+      - "38"   # Waste collection, treatment and disposal activities (Infrastructure Services)
+      - "35"   # Electricity, gas, steam and air conditioning supply (Infrastructure)
+      - "42"   # Civil engineering (Infrastructure Services — non-project maintenance focus)
+      - "61"   # Telecommunications (Wireless devices, antenna infrastructure)
+      - "26"   # Manufacture of computer, electronic and optical products (Wireless, Security hw)
+      - "80"   # Security and investigation activities (Security & Surveillance — core match)
+      - "28"   # Manufacture of machinery and equipment n.e.c. (Elevators — Div 28.22)
+      - "33"   # Repair and installation of industrial machinery (Elevator maintenance, Calibration)
+      - "71"   # Architectural/engineering activities; technical testing/analysis (Calibration & Metrology)
+      - "30"   # Manufacture of other transport equipment (Aircraft — Div 30.3x; Aeronautics) # verify 30 vs 30.3
+      - "51"   # Air transport (Aeronautics — service/operations side) # verify
+      - "10"   # Manufacture of food products (Animal feed — Div 10.91)
+      - "01"   # Crop and animal production (Agricultural Mitigation — direct agri) # verify scope
+
+    sectors_medium:
+      - "25"   # Fabricated metal products (elevator components, security hardware, enclosures)
+      - "27"   # Manufacture of electrical equipment (wireless/security device manufacturing)
+      - "52"   # Warehousing and support for transportation (infrastructure-adjacent logistics)
+      - "74"   # Other professional activities (metrology consulting, inspection advisory)
+      - "39"   # Remediation activities and other waste management (agri mitigation adjacent)
+      - "43"   # Specialised construction (elevator/antenna/wireless system installation)
+      - "46"   # Wholesale trade — B2B (animal feed distribution; security equipment supply)
+      - "72"   # Scientific research and development (metrology R&D, aeronautics R&D) # verify
+
+    keywords_high:
+      - "packaging"
+      - "imballaggio"
+      - "cartone"
+      - "cardboard"
+      - "plastica"
+      - "plastic"
+      - "flexible packaging"
+      - "flessibile"
+      - "imballo"
+      - "infrastructure"
+      - "infrastruttura"
+      - "wireless"
+      - "antenna"
+      - "antenne"
+      - "telecom"
+      - "telecomunicazioni"
+      - "security"
+      - "sicurezza"
+      - "surveillance"
+      - "sorveglianza"
+      - "CCTV"
+      - "videosorveglianza"
+      - "telecamere"
+      - "elevator"
+      - "ascensore"
+      - "ascensori"
+      - "lift"
+      - "escalator"
+      - "montacarichi"
+      - "scale mobili"
+      - "aeronautics"
+      - "aeronautica"
+      - "aviation"
+      - "aviazione"
+      - "aircraft"
+      - "aeromobile"
+      - "aerospace"
+      - "calibration"
+      - "calibrazione"
+      - "metrology"
+      - "metrologia"
+      - "measurement"
+      - "misura"
+      - "taratura"
+      - "strumentazione"
+      - "animal feed"
+      - "mangimi"
+      - "zootecnia"
+      - "animal nutrition"
+      - "nutrizione animale"
+      - "alimenti per animali"
+      - "agriculture"
+      - "agricoltura"
+      - "pest control"
+      - "fitosanitario"
+      - "agrofarmaco"
+      - "crop protection"
+      - "difesa colture"
+
+# ── Shared Partner Characteristics ────────────────────────────────────────────
+shared:
+  b2b_required: true
+  size_sweet_spot:
+    ebitda_min_eur_m: 2.0
+    ebitda_max_eur_m: 5.0
+    revenue_min_eur_m: 5.0
+    revenue_max_eur_m: 20.0
+  size_outer_range:
+    ebitda_min_eur_m: 0.6
+    ebitda_max_eur_m: 9.0
+    revenue_min_eur_m: 3.0
+    revenue_max_eur_m: 40.0
+  preferred_revenue_models:
+    - contractual_recurring
+    - noncontractual_recurring
+  languages_spoken:
+    - "IT"
+    - "EN"
+  international_experience: true
+
+# ── International Signal Weights ──────────────────────────────────────────────
+# Each signal fires (True/False). Score 1 = 0 active, 2 = 1–2 active, 3 = 3+.
+international_signals:
+  export_revenue: true          # Orbis export revenue flag or foreign GUO
+  foreign_shareholder: true     # Orbis SH/GUO country not IT
+  english_website: true         # Substantive English content present (step4)
+  international_customers: true # Non-Italian client names/logos visible (step4)
+  cross_border_supply_chain: true  # Import/global delivery language (step4)
+
+# ── Scoring Weights ───────────────────────────────────────────────────────────
+scoring_weights:
+  sector_fit: 2.5
+  customer_fit: 1.5
+  size_fit: 1.5
+  revenue_model_fit: 2.0
+  international_fit: 1.5
+
+# ── Output Thresholds ─────────────────────────────────────────────────────────
+output_thresholds:
+  priority_quality_min: 55    # Relaxed vs send_quality_min; fit compensates
+  priority_fit_min: 65
+  send_quality_min: 65
+  review_quality_min: 50
+
+# ── Hard Exclusions ───────────────────────────────────────────────────────────
+# Companies whose NACE division appears here are deprioritised regardless of
+# financial quality. Add 2-digit strings (e.g. "68" for Real Estate).
+hard_exclusions:
+  keywords: []
+  nace_codes: []

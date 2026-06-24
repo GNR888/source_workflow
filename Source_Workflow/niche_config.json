@@ -1,0 +1,79 @@
+{
+  "TIC": {
+    "display_name": "Testing, Inspection, Certification & Metrology",
+    "indicative_score": "82-88",
+    "thesis_summary": "Mandatory, repeat compliance demand with technical accreditation barriers. Strong fit with Italian industrial clusters.",
+    "top_nace_codes": ["7120", "7110", "7490", "3312", "3314"],
+    "revenue_model_note": "Look for: calibrazione, taratura, verifica periodica, ispezione periodica, accreditamento, sorveglianza"
+  },
+  "fire_safety": {
+    "display_name": "Fire Safety, HVAC, Elevators — Inspection & Maintenance",
+    "indicative_score": "80-86",
+    "thesis_summary": "Compliance-driven recurring maintenance, route density, fragmented local operators. Prefer maintenance contracts over installation projects.",
+    "top_nace_codes": ["4321", "4322", "8020", "4329"],
+    "revenue_model_note": "Look for: manutenzione programmata, contratto, verifica periodica, collaudo, antincendio, ascensori"
+  },
+  "energy_services": {
+    "display_name": "Energy Efficiency & Decarbonization Services",
+    "indicative_score": "78-85",
+    "thesis_summary": "Supported by PNRR and energy-cost pressure. Avoid subsidy-only installers; prefer audits, monitoring, controls, maintenance.",
+    "top_nace_codes": ["7120", "7490", "7110", "4321", "4322", "6202"],
+    "revenue_model_note": "Look for: diagnosi energetica, monitoraggio, gestione, contratto, canone, EPC"
+  },
+  "vertical_software": {
+    "display_name": "Vertical Software for Italian SMEs",
+    "indicative_score": "76-86",
+    "thesis_summary": "Digital-adoption gap creates demand. SMEs are numerous. Penalize bespoke projects, weak product, founder-dependent code.",
+    "top_nace_codes": ["6201", "6202", "6203", "6209", "6311"],
+    "revenue_model_note": "Look for: abbonamento, canone, SaaS, licenza, rinnovo automatico, manutenzione software"
+  },
+  "managed_it": {
+    "display_name": "Managed IT, Cybersecurity, Cloud",
+    "indicative_score": "74-84",
+    "thesis_summary": "Digitalization and cybersecurity pressure support demand. Prefer contracted managed services with standard playbooks.",
+    "top_nace_codes": ["6202", "6203", "6209", "6311", "6201"],
+    "revenue_model_note": "Look for: managed service, contratto, canone, supporto continuativo, outsourcing IT"
+  },
+  "automation_retrofit": {
+    "display_name": "Industrial Automation Retrofit & After-Sales Service",
+    "indicative_score": "72-82",
+    "thesis_summary": "Italy's machinery/mechatronics base is deep. Best when revenue is retrofit, support, spare parts, and maintenance rather than new-machine capex.",
+    "top_nace_codes": ["3312", "3314", "3320", "2893", "2899"],
+    "revenue_model_note": "Look for: retrofit, manutenzione, assistenza tecnica, ricambi, service agreement"
+  },
+  "waste_environmental": {
+    "display_name": "Water, Waste & Environmental Field Services",
+    "indicative_score": "72-82",
+    "thesis_summary": "Infrastructure needs and environmental compliance support demand. Prefer recurring industrial customers over public-tender-only businesses.",
+    "top_nace_codes": ["3811", "3812", "3821", "3822", "3900", "3700", "3832"],
+    "revenue_model_note": "Look for: contratto, gestione, raccolta periodica, bonifiche, accordo quadro"
+  },
+  "healthcare_providers": {
+    "display_name": "Healthcare Provider Services",
+    "indicative_score": "68-80",
+    "thesis_summary": "Ageing and health-system demand positive. Score down for public reimbursement dependency, staff shortages, regional accreditation complexity.",
+    "top_nace_codes": ["8621", "8622", "8690", "7500", "3314"],
+    "revenue_model_note": "Look for: contratto, privato, diagnostica, prestazioni ricorrenti; flag: SSN, DRG, convenzione"
+  },
+  "mro_distribution": {
+    "display_name": "Technical B2B Distribution / MRO / Specialty Consumables",
+    "indicative_score": "65-76",
+    "thesis_summary": "Italy's SME manufacturing base creates repeat demand. Needs differentiated technical advice, consumables, low customer concentration.",
+    "top_nace_codes": ["4675", "4672", "4673", "4638", "4690"],
+    "revenue_model_note": "Look for: fornitura ricorrente, contratto fornitura, accordo quadro, consumabili"
+  },
+  "agri_food": {
+    "display_name": "Agri / Food Production & Processing",
+    "indicative_score": "52-65",
+    "thesis_summary": "Below threshold for most SF criteria. Only attractive in specific sub-niches with value-added, sticky B2B supply. Avoid commodity distribution.",
+    "top_nace_codes": ["1084", "1089", "1039", "1051", "2053", "4638"],
+    "revenue_model_note": "Look for: fornitura esclusiva, ingrediente tecnico, B2B ricorrente; flag: commodity, grande distribuzione"
+  },
+  "water_treatment": {
+    "display_name": "Water Treatment & Management Services",
+    "indicative_score": "74-84",
+    "thesis_summary": "Non-discretionary compliance demand driven by environmental regulation and industrial process requirements. Prefer recurring service contracts and specialty chemical supply over pure project/installation work. Avoid capex-heavy infrastructure build; favor O&M, monitoring, testing, and managed services.",
+    "top_nace_codes": ["3600", "3700", "3821", "7120", "4322", "4329", "2829"],
+    "revenue_model_note": "Look for: contratto di gestione, manutenzione impianti, monitoraggio continuo, analisi periodiche, fornitura reagenti, canone; flag: lavori civili, installazione one-off, appalto pubblico unico"
+  }
+}
