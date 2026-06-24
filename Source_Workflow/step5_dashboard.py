@@ -223,14 +223,16 @@ def _stats(df: pd.DataFrame, step1_df=None) -> dict:
             pass
         t1_deal_rows.append({"name": name, "ebitda_m": None, "ev_low": None, "ev_high": None, "score": sc})
 
-    # Duplicates removed (from step1_processed.xlsx)
-    n_dupes      = 0
-    n_step1_total = 0
+    # Duplicates + step 1 funnel (from step1_processed.xlsx)
+    n_dupes        = 0
+    n_step1_rejects = 0   # "declining" — failed initial screen before step 2
+    n_step1_total  = 0
     if step1_df is not None:
         ps_col = next((c for c in step1_df.columns if "preliminary_status" in str(c).lower()), None)
         n_step1_total = len(step1_df)
         if ps_col:
-            n_dupes = int((step1_df[ps_col] == "duplicate").sum())
+            n_dupes         = int((step1_df[ps_col] == "duplicate").sum())
+            n_step1_rejects = int((step1_df[ps_col] == "declining").sum())
 
     return {
         "n_t1":       int(tier_c.get("tier1",    0)),
@@ -257,8 +259,9 @@ def _stats(df: pd.DataFrame, step1_df=None) -> dict:
         "n_marg_hi":  n_marg_hi,
         "our_medians": our_medians,
         "t1_deal_rows": t1_deal_rows,
-        "n_dupes":       n_dupes,
-        "n_step1_total": n_step1_total,
+        "n_dupes":         n_dupes,
+        "n_step1_rejects": n_step1_rejects,
+        "n_step1_total":   n_step1_total,
         "score_col": score_col,
         "rev_col":   rev_col,
         "marg_col":  marg_col,
@@ -325,7 +328,23 @@ def build_dashboard(wb, df: pd.DataFrame, batch_label: str = "",
             fnt=_font(20, True, dark_hex),
             aln=_align("center", "center"))
 
-    ws.row_dimensions[5].height = 8  # spacer
+    # ── Row 5: Pipeline funnel bar ────────────────────────────────────────────
+    ws.row_dimensions[5].height = 20
+    if st["n_step1_total"] > 0:
+        n_scored = st["n_step1_total"] - st["n_dupes"] - st["n_step1_rejects"]
+        funnel_txt = (
+            f"  {st['n_step1_total']:,} in original download"
+            f"  →  {st['n_dupes']:,} duplicates removed"
+            f"  →  {st['n_step1_rejects']:,} didn't pass step 1"
+            f"  →  {n_scored:,} scored in step 2"
+            f"  →  {st['n_tot']:,} in pipeline"
+        )
+    else:
+        funnel_txt = f"  {st['n_tot']:,} companies in pipeline  (load step1_processed.xlsx for full funnel)"
+    _mw(ws, "A5:M5", funnel_txt,
+        fill_hex=P["dark"],
+        fnt=_font(9, False, P["white"]),
+        aln=_align("center", "center"))
 
     # ── Rows 6-7: KPI tiles ───────────────────────────────────────────────────
     ws.row_dimensions[6].height = 13
