@@ -27,3 +27,6 @@ build/
 *.log
 *.txt
 ~$*
+
+# Exception — keep package list
+!requirements.txt

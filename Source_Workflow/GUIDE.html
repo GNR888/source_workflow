@@ -401,10 +401,18 @@
   </div>
   <div class="sidebar-section">
     <div class="sidebar-label">Getting set up</div>
+    <a href="#open-terminal">0. Open Terminal</a>
     <a href="#install-python">1. Install Python</a>
     <a href="#install-packages">2. Install packages</a>
     <a href="#get-apikey">3. Get your API key</a>
     <a href="#download-github">4. Download from GitHub</a>
+    <a href="#onboarding-agent">5. Run onboarding agent</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Inputs</div>
+    <a href="#inputs">Your two inputs</a>
+    <a href="#orbis-search">Orbis search setup</a>
+    <a href="#orbis-columns">Orbis column reference</a>
   </div>
   <div class="sidebar-section">
     <div class="sidebar-label">The pipeline</div>
@@ -520,6 +528,105 @@
 <section id="setup">
   <h2>Getting set up</h2>
 
+  <!-- Step 0: Open Terminal -->
+  <div class="step-card" id="open-terminal">
+    <div class="step-card-header">
+      <div class="step-badge" style="background:var(--muted)">0</div>
+      <div class="step-card-title">
+        <h3>Open Terminal — your control panel</h3>
+        <div class="step-file">Already installed on every Mac — nothing to download</div>
+      </div>
+    </div>
+    <div class="step-card-body">
+      <p>Every command in this guide is typed into a program called <strong>Terminal</strong>. Think of it like sending a text message to your computer — you type a short instruction, press Enter, and the computer does it and replies. You never need to write code yourself. All you do is copy commands from this guide and paste them in.</p>
+
+      <h3>How to open Terminal</h3>
+      <p>The fastest way — and the one to remember — is <strong>Spotlight</strong>:</p>
+      <ol>
+        <li>Press <strong>Cmd + Space</strong> on your keyboard. A small search bar appears in the middle of your screen.</li>
+        <li>Type <strong>Terminal</strong>.</li>
+        <li>Press <strong>Enter</strong>. A window opens.</li>
+      </ol>
+
+      <p style="margin-top:4px;">Two alternatives if Spotlight does not work:</p>
+      <ul>
+        <li><strong>Finder:</strong> Go to Applications → Utilities → Terminal</li>
+        <li><strong>Launchpad:</strong> Open Launchpad (rocket icon in the Dock), search for "Terminal"</li>
+      </ul>
+
+      <h3 style="margin-top:24px;">What you are looking at</h3>
+      <p>When Terminal opens you will see something like this — a dark or white window with a short line of text and a blinking cursor:</p>
+
+      <div class="code-block">
+        <pre><span class="comment">giulio@MacBook-Pro ~ %</span> <span style="display:inline-block;width:8px;height:14px;background:#86efac;vertical-align:middle;"></span></pre>
+      </div>
+
+      <p>That line is called the <strong>prompt</strong>. It shows your computer name and which folder you are currently in (<code>~</code> means your home folder — the default starting point). The <code>%</code> at the end just means "ready for your next command." You do not type the <code>%</code> — everything you type goes after it.</p>
+
+      <h3 style="margin-top:24px;">How to run a command</h3>
+      <ol>
+        <li><strong>Click once</strong> anywhere in the Terminal window so it is active.</li>
+        <li><strong>Type</strong> the command — or copy it from this guide and paste with <strong>Cmd + V</strong>.</li>
+        <li>Press <strong>Enter</strong>. The command runs immediately.</li>
+        <li>Wait. When the prompt reappears (the <code>%</code> line), the command has finished and Terminal is ready for the next one.</li>
+      </ol>
+
+      <div class="callout tip">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <strong>How to tell if something worked</strong>
+          <p>If the command worked, Terminal usually prints a short confirmation and returns to the prompt. If something went wrong, it prints a line starting with <code>Error</code> or <code>command not found</code>. When something goes wrong, just copy the error message and paste it into Claude Code — it will tell you what to do.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:24px;">Navigating to a folder with <code>cd</code></h3>
+      <p><code>cd</code> stands for "change directory" — it moves Terminal into a different folder on your computer. You will use it to move into the pipeline folder before running any commands. The syntax is always: <code>cd</code> followed by a space, then the folder path.</p>
+
+      <div class="code-block">
+        <pre><span class="comment"># Move to your Desktop</span>
+<span class="cmd">cd ~/Desktop</span>
+
+<span class="comment"># Move into a specific folder on your Desktop</span>
+<span class="cmd">cd ~/Desktop/source-workflow/Source_Workflow</span>
+
+<span class="comment"># Go back up one level (to the parent folder)</span>
+<span class="cmd">cd ..</span>
+
+<span class="comment"># Confirm where you are at any time</span>
+<span class="cmd">pwd</span>
+<span class="comment"># Prints the full path of the folder you are currently in</span></pre>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <strong>The drag trick — never type a long path again</strong>
+          <p>Type <code>cd </code> (with a space after it) in Terminal, then drag any folder from Finder directly into the Terminal window. The full path fills in automatically. Press Enter. You are now inside that folder.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:24px;">Two shortcuts worth knowing</h3>
+      <div class="card-grid" style="margin-top:8px;">
+        <div class="card small" style="padding:14px 18px;">
+          <strong>↑ Up arrow</strong>
+          <p style="font-size:13px;color:var(--muted);margin-top:6px;margin-bottom:0">Brings back your last command. Press it repeatedly to scroll through your history. Useful when you want to re-run something.</p>
+        </div>
+        <div class="card small" style="padding:14px 18px;">
+          <strong>Ctrl + C</strong>
+          <p style="font-size:13px;color:var(--muted);margin-top:6px;margin-bottom:0">Stops whatever is currently running. If a command seems stuck or you started something by mistake, this is how you cancel it.</p>
+        </div>
+      </div>
+
+      <div class="callout info" style="margin-top:16px;">
+        <div class="callout-icon">ℹ️</div>
+        <div class="callout-body">
+          <strong>You will use the same Terminal window throughout this whole guide</strong>
+          <p>Leave it open. Each step below assumes Terminal is already open and that you have navigated to the right folder. If you close it accidentally, just reopen it — your installed software and settings are all still there.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Step 1: Python -->
   <div class="step-card" id="install-python">
     <div class="step-card-header">
@@ -530,23 +637,16 @@
       </div>
     </div>
     <div class="step-card-body">
+      <p>Python is the programming language the pipeline is written in. It is free and takes about two minutes to install.</p>
       <ol>
-        <li>Go to <strong>python.org/downloads</strong> and download the latest version (anything marked 3.10 or higher).</li>
-        <li>Open the downloaded file and follow the installer. Accept all defaults.</li>
-        <li>When the installer finishes, open <strong>Terminal</strong> (press Cmd + Space, type "Terminal", press Enter).</li>
-        <li>Type the following and press Enter. If it prints a version number starting with 3, you are done.</li>
+        <li>Go to <strong>python.org/downloads</strong> in your browser and click the big yellow download button. It will download a <code>.pkg</code> file.</li>
+        <li>Open the downloaded file and follow the installer. Click Continue on each screen and accept all defaults. When it says "Installation was successful", click Close.</li>
+        <li>Switch back to Terminal (or open it fresh — Step 0 above). Paste the command below and press Enter.</li>
       </ol>
       <div class="code-block">
-        <pre><span class="cmd">python3 --version</span>
-<span class="comment"># Should print something like: Python 3.12.1</span></pre>
+        <pre><span class="cmd">python3 --version</span></pre>
       </div>
-      <div class="callout tip">
-        <div class="callout-icon">💡</div>
-        <div class="callout-body">
-          <strong>Tip: use the Terminal for everything in this guide</strong>
-          <p>The Terminal is the black or white text window on your Mac. Every command in this guide is typed there and run by pressing Enter. If you have never used it before, do not worry — you are just copying and pasting short lines of text.</p>
-        </div>
-      </div>
+      <p>Terminal should print something like <code>Python 3.12.1</code>. As long as the number starts with 3, you are done. If it says <code>command not found</code>, restart your computer and try again — the installer sometimes needs a restart to take effect.</p>
     </div>
   </div>
 
@@ -556,15 +656,31 @@
       <div class="step-badge">2</div>
       <div class="step-card-title">
         <h3>Install the required packages</h3>
-        <div class="step-file">One command installs everything</div>
+        <div class="step-file">One command installs everything — takes under a minute</div>
       </div>
     </div>
     <div class="step-card-body">
-      <p>Python needs a few add-on libraries to run the pipeline. Install them all at once by pasting this into your Terminal:</p>
+      <p>Python on its own can not do everything the pipeline needs. Packages are small free add-ons — like apps for Python — that give it extra abilities (reading Excel files, calling Claude AI, scraping websites, etc.). You install them all with a single command.</p>
+      <ol>
+        <li>Make sure Terminal is open (Step 0).</li>
+        <li>Copy the entire line below — all of it, from <code>pip3</code> to the end.</li>
+        <li>Paste it into Terminal with <strong>Cmd + V</strong> and press <strong>Enter</strong>.</li>
+      </ol>
       <div class="code-block">
-        <pre><span class="cmd">pip3 install anthropic pandas openpyxl pyyaml requests beautifulsoup4</span></pre>
+        <pre><span class="cmd">pip3 install anthropic pandas openpyxl python-calamine pyyaml requests beautifulsoup4 numpy rapidfuzz</span></pre>
       </div>
-      <p>You will see a lot of text scroll past as things download. Wait until it finishes (usually under a minute) and returns to a normal prompt. You only need to do this once per computer.</p>
+      <p>Or, if you downloaded the pipeline from GitHub, you can install everything at once with:</p>
+      <div class="code-block">
+        <pre><span class="cmd">pip3 install -r requirements.txt</span></pre>
+      </div>
+      <p>You will see several lines of text scroll past as each package downloads and installs. This is normal — just wait. When Terminal returns to the prompt (the <code>%</code> line), everything is installed. You only need to do this once per computer.</p>
+      <div class="callout tip">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <strong>If you see "WARNING: pip is configured with locations that require TLS/SSL"</strong>
+          <p>This warning is harmless — the packages still install correctly. If you see an actual error like <code>ERROR: Could not install packages</code>, try adding <code>--user</code> to the end of the command: <code>pip3 install anthropic pandas openpyxl pyyaml requests beautifulsoup4 --user</code></p>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -574,30 +690,45 @@
       <div class="step-badge">3</div>
       <div class="step-card-title">
         <h3>Set your Anthropic API key</h3>
-        <div class="step-file">Required for Steps 4 and 5 (website reading + rationales)</div>
+        <div class="step-file">Required for website reading and rationale generation</div>
       </div>
     </div>
     <div class="step-card-body">
-      <p>The pipeline uses Claude AI to read company websites. To do this, it needs an API key — a secret password that identifies your account to Anthropic's servers.</p>
+      <p>The pipeline uses Claude AI to read company websites. To do that, it needs an API key — think of it as a private password that proves to Anthropic's servers that it is your account making the request. You set it once and it is saved permanently.</p>
+
+      <h4>Step 1 — Get your key</h4>
       <ol>
-        <li>Go to <strong>console.anthropic.com</strong>, create an account or log in.</li>
-        <li>Click <strong>API Keys</strong> in the left menu and create a new key. Copy it — it looks like <code>sk-ant-api03-...</code></li>
-        <li>In your Terminal, paste this command, replacing <code>YOUR_KEY_HERE</code> with what you copied:</li>
+        <li>Open a browser and go to <strong>console.anthropic.com</strong>.</li>
+        <li>Create an account or log in if you already have one.</li>
+        <li>In the left sidebar, click <strong>API Keys</strong>.</li>
+        <li>Click <strong>Create Key</strong>, give it any name (e.g. "Search Fund"), and click Create.</li>
+        <li>Your key appears on screen — it looks like <code>sk-ant-api03-abc123...</code>. Click the copy button to copy it. <strong>This is the only time it is shown — do not close the page until you have saved it somewhere.</strong></li>
       </ol>
+
+      <h4 style="margin-top:16px;">Step 2 — Save it to your Mac</h4>
+      <p>You need to save the key so that Terminal always has access to it, even after you restart your computer. To do this, you will type one command — but you must replace the placeholder text with your actual key first.</p>
+      <p>In Terminal, type the command below. <strong>Replace everything between the quotes — from <code>sk-ant-api03-</code> to the end — with your actual key.</strong> Keep the quotes around it.</p>
       <div class="code-block">
-        <pre><span class="comment"># macOS — add to your shell profile so it persists after restarts</span>
-<span class="cmd">echo 'export ANTHROPIC_API_KEY="</span><span class="val">sk-ant-api03-your-key-here</span><span class="cmd">"' >> ~/.zshrc && source ~/.zshrc</span></pre>
+        <pre><span class="cmd">echo 'export ANTHROPIC_API_KEY="</span><span class="val">PASTE-YOUR-KEY-HERE</span><span class="cmd">"' >> ~/.zshrc && source ~/.zshrc</span></pre>
       </div>
-      <p>To verify it worked, type:</p>
+      <p>For example, if your key is <code>sk-ant-api03-abc123xyz</code>, the command you type would be:</p>
       <div class="code-block">
-        <pre><span class="cmd">echo $ANTHROPIC_API_KEY</span>
-<span class="comment"># Should print your key back to you</span></pre>
+        <pre><span class="comment">echo 'export ANTHROPIC_API_KEY="sk-ant-api03-abc123xyz"' >> ~/.zshrc &amp;&amp; source ~/.zshrc</span></pre>
       </div>
+      <p>Press Enter. Terminal may print nothing — that is fine. The key has been saved.</p>
+
+      <h4 style="margin-top:16px;">Step 3 — Verify it worked</h4>
+      <p>Type this and press Enter:</p>
+      <div class="code-block">
+        <pre><span class="cmd">echo $ANTHROPIC_API_KEY</span></pre>
+      </div>
+      <p>Terminal should print your key back. If it prints nothing, the save did not work — try the Step 2 command again, making sure the quotes are exactly as shown.</p>
+
       <div class="callout warning">
         <div class="callout-icon">⚠️</div>
         <div class="callout-body">
-          <strong>Keep your key private</strong>
-          <p>Never share your API key or commit it to GitHub. Treat it like a password. Each partner should get their own key — usage is billed per key.</p>
+          <strong>Keep your key private — treat it like a bank password</strong>
+          <p>Never share your API key with anyone, paste it into a chat, or commit it to GitHub. Each partner should create their own key — Anthropic bills per key, so sharing a key mixes up your usage.</p>
         </div>
       </div>
     </div>
@@ -609,54 +740,174 @@
       <div class="step-badge">4</div>
       <div class="step-card-title">
         <h3>Download the pipeline from GitHub</h3>
-        <div class="step-file">Clone the repository to your computer</div>
+        <div class="step-file">You only do this once — it puts the pipeline on your computer</div>
       </div>
     </div>
     <div class="step-card-body">
-      <p>The pipeline lives in a GitHub repository. "Cloning" it means downloading a complete copy to your computer. You only do this once.</p>
+      <p>The pipeline code lives on GitHub — a website that stores code. You need to download it to your computer before you can run it. Pick whichever option feels easier.</p>
 
-      <h4>Option A — Using the Terminal (recommended)</h4>
+      <h4>Option A — Download as a ZIP (easiest if you have never used Git)</h4>
       <ol>
-        <li>Open Terminal.</li>
-        <li>Navigate to where you want to put the folder. For example, your Desktop:</li>
+        <li>Giulio will send you the GitHub link. Open it in your browser.</li>
+        <li>Click the green <strong>Code</strong> button near the top right of the page.</li>
+        <li>Click <strong>Download ZIP</strong>. A file called <code>source-workflow-main.zip</code> (or similar) downloads to your Downloads folder.</li>
+        <li>Double-click the ZIP file to unzip it. A folder called <code>source-workflow-main</code> appears.</li>
+        <li>Move this folder somewhere permanent — your Desktop is fine. Do not leave it in Downloads.</li>
+      </ol>
+      <p>Now tell Terminal where the folder is. The easiest way is the drag trick from Step 0:</p>
+      <ol start="6">
+        <li>In Terminal, type <code>cd </code> (with a space after it — do not press Enter yet).</li>
+        <li>Open Finder and navigate into the folder you just moved: <code>source-workflow-main</code> → <code>Source_Workflow</code>.</li>
+        <li>Drag the <code>Source_Workflow</code> folder from Finder into the Terminal window. The path fills in automatically.</li>
+        <li>Press <strong>Enter</strong>. You are now inside the pipeline folder.</li>
+      </ol>
+
+      <h4>Option B — Using the Terminal (for Git users)</h4>
+      <ol>
+        <li>In Terminal, navigate to where you want to put the folder:</li>
       </ol>
       <div class="code-block">
         <pre><span class="cmd">cd ~/Desktop</span></pre>
       </div>
-      <ol start="3">
-        <li>Clone the repository (Giulio will send you the exact URL — paste it in place of the placeholder below):</li>
+      <ol start="2">
+        <li>Clone the repository — paste the URL Giulio sends you:</li>
       </ol>
       <div class="code-block">
         <pre><span class="cmd">git clone </span><span class="val">https://github.com/GNR888/source-workflow.git</span>
-<span class="comment"># This creates a new folder called source-workflow on your Desktop</span></pre>
+<span class="comment"># Creates a folder called source-workflow on your Desktop</span></pre>
       </div>
-      <ol start="4">
-        <li>Move into that folder — you will run all pipeline commands from here:</li>
+      <ol start="3">
+        <li>Move into the pipeline folder:</li>
       </ol>
       <div class="code-block">
         <pre><span class="cmd">cd source-workflow/Source_Workflow</span></pre>
       </div>
 
-      <h4>Option B — Download as a ZIP</h4>
-      <p>If you are uncomfortable with Git, go to the GitHub page, click the green <strong>Code</strong> button, then <strong>Download ZIP</strong>. Unzip it somewhere sensible (e.g. your Desktop). You will need to navigate to the <code>Source_Workflow</code> folder in Terminal before running anything.</p>
-
       <div class="callout tip">
         <div class="callout-icon">💡</div>
         <div class="callout-body">
-          <strong>Getting future updates</strong>
-          <p>When Giulio updates the pipeline (new features, bug fixes), you can pull the latest version by opening Terminal, navigating to your source-workflow folder, and typing <code>git pull</code>. Your outputs and data files are never affected — they are gitignored.</p>
+          <strong>Getting future updates (Option B only)</strong>
+          <p>When Giulio pushes a fix or new feature, open Terminal, navigate back to the <code>source-workflow</code> folder, and type <code>git pull</code>. The latest changes download instantly. Your input files and outputs are never affected.</p>
         </div>
       </div>
 
       <h4>Confirm everything is in place</h4>
-      <p>Type the following in Terminal. You should see a list of <code>.py</code> files and the two config files:</p>
+      <p>Once you are inside the <code>Source_Workflow</code> folder in Terminal, type <code>ls</code> and press Enter. You should see a list of files like this:</p>
       <div class="code-block">
         <pre><span class="cmd">ls</span>
-<span class="comment"># Should show: run_pipeline.py, step1_import.py, step2_score.py,
-# niche_config.json, partner_profile.yaml, etc.</span></pre>
+<span class="comment"># Should show files including:
+# run_pipeline.py     step1_import.py     step2_score.py
+# niche_config.json   partner_profile.yaml   onboarding_agent.py</span></pre>
+      </div>
+      <p>If you see these files, you are in the right place and ready for the next step.</p>
+
+      <div class="callout warning">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-body">
+          <strong>Make sure you are inside Source_Workflow, not the parent folder</strong>
+          <p>The pipeline folder has two levels: <code>source-workflow</code> (the outer folder from GitHub) and <code>Source_Workflow</code> inside it (the folder with all the <code>.py</code> files). All commands must be run from inside <code>Source_Workflow</code>. If <code>ls</code> shows only one folder called <code>Source_Workflow</code>, type <code>cd Source_Workflow</code> to go one level deeper.</p>
+        </div>
       </div>
     </div>
   </div>
+
+  <!-- Step 5: Onboarding agent -->
+  <div class="step-card" id="onboarding-agent">
+    <div class="step-card-header">
+      <div class="step-badge">5</div>
+      <div class="step-card-title">
+        <h3>Run the onboarding agent</h3>
+        <div class="step-file">onboarding_agent.py — one-time setup, repeat when your mandate changes</div>
+      </div>
+    </div>
+    <div class="step-card-body">
+      <p>The onboarding agent is a short interview that runs in your Terminal. It asks you six questions about your investment mandate and produces two files that tell the pipeline exactly what you are looking for — your size range, revenue model floor, industry focus, hard exclusions, and which partner is running this search. Without this step the pipeline uses the built-in defaults, which are a reasonable starting point but not personalised to your thesis.</p>
+
+      <p>You only need to run it once per mandate. Re-run it when you change niche, shift your size criteria, or start a new search sprint.</p>
+
+      <h4>The six questions</h4>
+      <div class="card-grid-3" style="margin-top:10px;">
+        <div class="card small" style="padding:14px 16px;">
+          <strong style="font-size:12px;color:var(--navy)">Q1 — The Jockey</strong>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;margin-bottom:0">Your name, fund, and one-line mandate for this run.</p>
+        </div>
+        <div class="card small" style="padding:14px 16px;">
+          <strong style="font-size:12px;color:var(--navy)">Q2 — The Track</strong>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;margin-bottom:0">Industry focus — open mandate, a named niche (e.g. TIC, fire safety), or custom NACE codes.</p>
+        </div>
+        <div class="card small" style="padding:14px 16px;">
+          <strong style="font-size:12px;color:var(--navy)">Q3 — The Horse (size)</strong>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;margin-bottom:0">Revenue and EBITDA sweet spot, margin floor, and max EV/EBITDA multiple.</p>
+        </div>
+        <div class="card small" style="padding:14px 16px;">
+          <strong style="font-size:12px;color:var(--navy)">Q4 — The Horse (revenue)</strong>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;margin-bottom:0">Minimum revenue quality tier (contractual → transactional) and B2B requirement.</p>
+        </div>
+        <div class="card small" style="padding:14px 16px;">
+          <strong style="font-size:12px;color:var(--navy)">Q5 — Hard exclusions</strong>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;margin-bottom:0">PE-owned, large group subsidiaries, construction cyclicality, reimbursement risk, custom keywords or NACE codes.</p>
+        </div>
+        <div class="card small" style="padding:14px 16px;">
+          <strong style="font-size:12px;color:var(--navy)">Q6 — Partner fit</strong>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;margin-bottom:0">Which partner profile to score against (Briano, Pete, or JP), or disable partner fit scoring.</p>
+        </div>
+      </div>
+
+      <h4 style="margin-top:20px;">How to run it</h4>
+      <p>You need a mapped input file first — either a <code>step1_processed.xlsx</code> from a prior run, or any Orbis export that has already been through <code>step1_import.py</code>. The agent uses it to show you how much of your data has revenue, EBITDA, NACE codes, and website URLs — so you can see which scoring dimensions are actually usable before you commit to thresholds.</p>
+
+      <div class="code-label">Terminal — first run (no prior config)</div>
+      <div class="code-block">
+        <pre><span class="cmd">python3 onboarding_agent.py</span> <span class="flag">--mapped</span> <span class="val">step1_processed.xlsx</span></pre>
+      </div>
+
+      <div class="code-label">Terminal — re-run, pre-filling from a prior config</div>
+      <div class="code-block">
+        <pre><span class="cmd">python3 onboarding_agent.py</span> <span class="flag">--mapped</span> <span class="val">step1_processed.xlsx</span> <span class="flag">--config</span> <span class="val">pipeline_output/jp/20260625_143200/run_config_20260625.json</span>
+<span class="comment"># All your prior answers are pre-filled — press Enter to accept each one or type a new value.</span></pre>
+      </div>
+
+      <div class="step-io" style="margin-top:16px;">
+        <div class="step-io-box">
+          <h4>📄 Produces</h4>
+          <ul>
+            <li><code>run_config_[date].json</code> — machine-readable config consumed by the scoring step</li>
+            <li><code>thesis_config_[date].md</code> — human-readable audit trail of your mandate settings</li>
+          </ul>
+        </div>
+        <div class="step-io-box">
+          <h4>📂 Saved to</h4>
+          <ul>
+            <li><code>pipeline_output/[your-name]/[timestamp]/</code> by default</li>
+            <li>Override with <code>--output-dir path/to/folder</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <h4 style="margin-top:4px;">Using the config in subsequent runs</h4>
+      <p>After the interview, the agent prints the exact command to run next — it passes your <code>run_config_[date].json</code> to the scoring step so the pipeline scores companies against your personal mandate rather than the generic defaults:</p>
+      <div class="code-block">
+        <pre><span class="cmd">python3 step2_score.py</span> <span class="val">step1_processed.xlsx step2_scored.xlsx step2_send_list.xlsx</span> <span class="flag">--config</span> <span class="val">"pipeline_output/jp/20260625/run_config_20260625.json"</span></pre>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <strong>Press Enter at any prompt to accept the default</strong>
+          <p>Every question shows a default value in square brackets — the built-in thesis settings anchored to the CLAUDE.md investment criteria and IESE 2024 benchmarks. If you are happy with the defaults, just press Enter through each question. The whole interview takes under two minutes.</p>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <div class="callout-icon">ℹ️</div>
+        <div class="callout-body">
+          <strong>Yale framework: Track → Horse → Jockey</strong>
+          <p>The six questions follow the Yale Search Fund framework. Q2 is the Track (industry selection comes before company selection). Q3 and Q4 are the Horse (financial and revenue quality). Q6 is the Jockey (who is the right operator for this type of business). Defaults are anchored to Wasserstein et al. (Yale 2020) and the IESE 2024 international search fund study.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ════════════════════════════════════════════════════════
@@ -693,6 +944,277 @@
       <p>They can live anywhere on your computer. You just tell the pipeline where they are when you run it. Keeping them in a clear folder like <code>~/Desktop/Sourcing/Orbis exports/</code> makes life easier.</p>
     </div>
   </div>
+
+  <h3 id="orbis-search" style="margin-top:36px;scroll-margin-top:80px">How to configure your Orbis search</h3>
+  <p>Before exporting, you need to build a search in Orbis using the Search Strategy panel. The pipeline is designed around seven standard filter steps applied in sequence. Each step narrows the universe — the "Step result" column in Orbis shows how many companies survive at each gate.</p>
+
+  <div class="callout info">
+    <div class="callout-icon">ℹ️</div>
+    <div class="callout-body">
+      <strong>The only step that changes run to run is NACE</strong>
+      <p>Steps 1, 2, 3, 4, 6, and 7 are fixed filters you set once. Step 5 (NACE codes) changes every time you search a new niche or industry. Everything else stays the same.</p>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th style="width:32px">#</th><th>Filter</th><th>Setting to use</th><th>Why</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><strong>World region / Country / Region in country</strong></td>
+        <td>Italy (or your target geography)</td>
+        <td>Limits the universe to the country you are sourcing in. Adjust when expanding to Spain, Germany, etc.</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><strong>Status</strong></td>
+        <td>Active companies</td>
+        <td>Removes dissolved, dormant, and bankrupt entities. Always required — inactive companies account for the majority of registered firms.</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><strong>Operating revenue (Turnover) (m EUR)</strong></td>
+        <td>min = 3, max = 40 · Last available year · Exclude companies with no recent financial data · Exclude Public authorities / States / Governments</td>
+        <td>Sets the revenue corridor. Min 3M EUR ensures the business is large enough to support a CEO; max 40M EUR avoids PE-contested territory. Excluding no-data companies keeps the export clean.</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><strong>BvD Independence Indicator</strong></td>
+        <td>C+, C, D</td>
+        <td>Filters to companies that are at least partially independent. A and B ratings indicate companies clearly controlled by a large corporate group — unlikely to be available for acquisition by a search fund. D is fully independent (best); C is a minor corporate participation. C+ is Orbis's intermediate grade.</td>
+      </tr>
+      <tr style="background:#fffbea;">
+        <td>5</td>
+        <td><strong>NACE Rev. 2 (Primary codes only)</strong></td>
+        <td><em>Changes every search</em> — select the 4-digit codes for the niche you are screening. Example (multi-industry run): 1092, 1729, 1812, 2599, 2640, 2651, 2711, 2712, 2821, 4321, 4643, 4669, 4690, 7120, 7311, 8810</td>
+        <td>This is the most important filter for niche-focused sourcing. Use the NACE codes listed in <code>niche_config.json</code> for your target sector. For a broad multi-industry run, add all codes across your focus niches and let the pipeline's industry scorer separate them.</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><strong>EBITDA (m EUR)</strong></td>
+        <td>min = 1.9, max = 10 · Last available year · Exclude companies with no recent financial data · Exclude Public authorities / States / Governments</td>
+        <td>Sets the EBITDA corridor. Min 1.9M EUR (slightly below the €2M floor) gives the pipeline room to catch borderline companies that are scored down later. Max 10M EUR is consistent with the fund's upper target range.</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td><strong>Number of employees</strong></td>
+        <td>min = 10, max = 200 · Last available year · Exclude companies with no recent financial data · Exclude Public authorities / States / Governments</td>
+        <td>Removes micro-businesses too small to support a management transition and large companies beyond the fund's target scale. The pipeline re-scores employee count in Step 2 — this filter is just a broad gate to keep the export manageable.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout warning">
+    <div class="callout-icon">⚠️</div>
+    <div class="callout-body">
+      <strong>Export the full Results sheet — do not pre-filter columns in Orbis</strong>
+      <p>After running your search, export <em>all columns</em> for the matched companies. Do not remove columns before exporting — the pipeline auto-detects which columns are present and degrades gracefully when fields are missing, but it cannot use a column that was removed at export time. Select all available fields in the Orbis export dialog.</p>
+    </div>
+  </div>
+
+  <h3 id="orbis-columns" style="margin-top:36px;scroll-margin-top:80px">What the pipeline reads from your Orbis export</h3>
+  <p>Every column listed below is <strong>actively used by the pipeline</strong> when present. The "If absent" column tells you exactly what degrades — so you know the cost of leaving a field out of your Orbis export. Columns not listed here are silently ignored.</p>
+
+  <div class="card-grid-3" style="margin:16px 0;">
+    <div class="card small" style="border-top:3px solid var(--red);padding:14px 16px;">
+      <strong style="font-size:12px;color:var(--red)">Required to run</strong>
+      <p style="font-size:12px;color:var(--muted);margin-top:4px;margin-bottom:0">Pipeline will error or produce no output without this column.</p>
+    </div>
+    <div class="card small" style="border-top:3px solid var(--gold);padding:14px 16px;">
+      <strong style="font-size:12px;color:var(--amber)">Actively scored</strong>
+      <p style="font-size:12px;color:var(--muted);margin-top:4px;margin-bottom:0">Feeds directly into the 0–100 score or hard exclusion logic. Missing = score penalty or signal missed.</p>
+    </div>
+    <div class="card small" style="border-top:3px solid var(--blue);padding:14px 16px;">
+      <strong style="font-size:12px;color:var(--blue)">Enrichment / display</strong>
+      <p style="font-size:12px;color:var(--muted);margin-top:4px;margin-bottom:0">Not scored but used in rationales, flags, or output columns. Missing = that field is blank in the Excel.</p>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-icon">💡</div>
+    <div class="callout-body">
+      <strong>Orbis export settings</strong>
+      <p>Export format: <strong>Excel (.xlsx)</strong>. The data must land in a sheet named <strong>Results</strong> (the Orbis default). Select years <strong>2020 to Latest available</strong> for all financial columns. The pipeline accepts both <code>m EUR</code> (millions) and <code>th EUR</code> (thousands) unit formats and converts automatically.</p>
+    </div>
+  </div>
+
+  <h4>Identity</h4>
+  <table>
+    <thead><tr><th>Orbis column name</th><th>What the pipeline uses it for</th><th>If absent from export</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>Company name Latin alphabet</code></td>
+        <td>Primary company identifier. Used for duplicate detection against the master database, URL name-matching in Step 3, and all output labels.</td>
+        <td>Pipeline will not run</td>
+      </tr>
+      <tr>
+        <td><code>NACE Rev. 2, core code (4 digits)</code></td>
+        <td>Industry classification and initial revenue model assignment (Step 1). The four-digit code drives the industry score and niche annotation in Step 2.</td>
+        <td>Industry score defaults to 1 (lowest); revenue model set to unknown</td>
+      </tr>
+      <tr>
+        <td><code>NACE Rev. 2, core code - description</code></td>
+        <td>Human-readable NACE label. Shown in output sheets and included in Claude rationales for Tier 1 companies.</td>
+        <td>NACE description blank in output and rationale</td>
+      </tr>
+      <tr>
+        <td><code>Country ISO code</code></td>
+        <td>Geography field. Used for international signal detection and display.</td>
+        <td>International signals unavailable; country blank in output</td>
+      </tr>
+      <tr>
+        <td><code>Number of employees Last avail. yr</code></td>
+        <td>Drives the employee count score in Step 2 (weight ×0.5). Very small teams (&lt;5) and very large teams (&gt;250) are flagged.</td>
+        <td>Employee score defaults to 2 (neutral); no headcount flag</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>Financials — Revenue</h4>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Include at least three years. The pipeline accepts <code>m EUR</code> and <code>th EUR</code> unit suffixes interchangeably and picks whichever columns it finds.</p>
+  <table>
+    <thead><tr><th>Orbis column name</th><th>What the pipeline uses it for</th><th>If absent from export</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>Operating revenue (Turnover) m EUR 2025</code><br><code>… m EUR 2024</code> through <code>… m EUR 2020</code></td>
+        <td>Revenue trend analysis, CAGR or year-on-year growth scoring, and size scoring. Growth score defaults to 1 (minimum) when fewer than two data points are available — unknown trajectory is treated as a risk, not a neutral gap.</td>
+        <td>With 0–1 years: growth score = 1 (penalised); size score unreliable. Pipeline will not run without any revenue column.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>Financials — EBITDA &amp; Margin</h4>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">The pipeline also picks up <code>EBITDA … Last avail. yr</code> columns if the annual series is absent.</p>
+  <table>
+    <thead><tr><th>Orbis column name</th><th>What the pipeline uses it for</th><th>If absent from export</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>EBITDA m EUR 2025</code> … <code>2020</code></td>
+        <td>EBITDA size scoring; EBITDA trend (year-on-year improvement). Companies with consistently negative EBITDA are flagged as <code>declining</code> in Step 1 and excluded from scoring.</td>
+        <td>EBITDA size score = 1 (penalised); trend scoring unavailable. Pipeline will not run without any EBITDA column.</td>
+      </tr>
+      <tr>
+        <td><code>EBITDA margin 2025</code> … <code>2020</code></td>
+        <td>Margin scoring (two-sided): 15–30% = ideal (score 3), 10–15% or 30–40% = acceptable (score 2), &lt;10% or &gt;40% = problematic in either direction (score 1). Orbis pre-computes this — no need to calculate it yourself.</td>
+        <td>Margin score defaults to 1 (penalised); no margin flag in rationale</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>Financials — Other</h4>
+  <table>
+    <thead><tr><th>Orbis column name</th><th>What the pipeline uses it for</th><th>If absent from export</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>NFP m EUR 2025</code> … <code>2020</code></td>
+        <td>Net Financial Position (net debt). Used to compute the leverage ratio (NFP ÷ EBITDA). Companies with leverage &gt;6× are flagged in the scoring rationale; extreme leverage (&gt;10×) triggers Tier 4 hard exclusion. <em>Very important for deal filterability.</em></td>
+        <td>Leverage ratio unavailable; no Tier 4 leverage exclusion; over-leveraged companies pass through undetected</td>
+      </tr>
+      <tr>
+        <td><code>Cash flow / Operating revenue 2025</code> … <code>2020</code></td>
+        <td>Cash conversion proxy. Referenced in the scoring rationale to signal whether EBITDA converts to actual cash.</td>
+        <td>Cash conversion note absent from rationale</td>
+      </tr>
+      <tr>
+        <td><code>Free Cash Flow Ratio EUR 2025</code> … <code>2020</code></td>
+        <td>Free cash flow signal. Displayed in the dashboard and referenced in Tier 1 rationales.</td>
+        <td>Free cash flow row blank in dashboard and rationale</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>Website</h4>
+  <table>
+    <thead><tr><th>Orbis column name</th><th>What the pipeline uses it for</th><th>If absent from export</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>Website address</code></td>
+        <td>Step 4 website scraping and AI classification. When a cell contains multiple URLs separated by newlines, commas, or semicolons, the pipeline automatically selects the URL whose domain best matches the company name. If absent or blank, the company is passed through Step 4 with scrape status <code>no_url</code>.</td>
+        <td>Company gets scrape status <code>no_url</code>; revenue model stays NACE-only; score not upgraded or downgraded by website evidence</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>Ownership</h4>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Orbis exports one shareholder row per company by default. The pipeline reads the first shareholder (SH) and the Global Ultimate Owner (GUO) to classify ownership type and independence.</p>
+  <table>
+    <thead><tr><th>Orbis column name</th><th>What the pipeline uses it for</th><th>If absent from export</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>SH - BvD Independence Indicator</code></td>
+        <td>Primary ownership independence signal. <strong>D</strong> = fully independent (score 3 — best); <strong>C</strong> = minor participation from a corporate (score 2); <strong>A/B</strong> = clearly part of a larger group (score 1 — penalised). This single column drives most of the ownership score.</td>
+        <td>Ownership score defaults to 1 (penalised); independence unknown</td>
+      </tr>
+      <tr>
+        <td><code>No of shareholders</code></td>
+        <td>Ownership concentration. 1–2 shareholders strongly suggests founder or family control — boosts the ownership score. Feeds into the scoring rationale label (e.g. "1 shareholder — likely founder").</td>
+        <td>Shareholder count note absent from rationale; ownership classification less precise</td>
+      </tr>
+      <tr>
+        <td><code>SH - Name</code></td>
+        <td>Shareholder name. Scanned for PE / fund keywords (e.g. "capital", "fund", "equity", "partners", "holding") that trigger a PE ownership flag and scoring penalty. Also used to classify whether the owner is an individual or a corporate.</td>
+        <td>PE detection unavailable; corporate vs. individual owner classification less reliable</td>
+      </tr>
+      <tr>
+        <td><code>SH - Also a manager</code></td>
+        <td>Flags founder-operator businesses where the owner is also on the management team — a strong positive signal for succession motivation. Adds "founder active" note to the scoring rationale.</td>
+        <td>"Founder active" signal missed; succession angle not flagged</td>
+      </tr>
+      <tr>
+        <td><code>SH - Country ISO code</code></td>
+        <td>Foreign shareholder detection. Contributes to the <code>foreign_shareholder</code> flag used in international signal scoring (Step 1 + Step 2b partner fit).</td>
+        <td>Foreign shareholder flag unavailable</td>
+      </tr>
+      <tr>
+        <td><code>SH - City</code></td>
+        <td>Shareholder location. Shown in the output for reference and diligence context.</td>
+        <td>Shareholder city blank in output</td>
+      </tr>
+      <tr>
+        <td><code>SH - Direct %</code></td>
+        <td>Ownership stake percentage. Used alongside shareholder count to assess control concentration in the rationale.</td>
+        <td>Ownership stake blank in rationale</td>
+      </tr>
+      <tr>
+        <td><code>GUO - Name</code></td>
+        <td>Global Ultimate Owner. Cross-referenced with SH Name to detect large-group or foreign control that is not visible at the first shareholder level. Used in the ownership type classification.</td>
+        <td>GUO-level group detection unavailable; some large-group subsidiaries may pass through undetected</td>
+      </tr>
+      <tr>
+        <td><code>GUO - Country ISO code</code></td>
+        <td>Foreign GUO flag. Used in Step 1 international signal detection (<code>foreign_guo</code> flag).</td>
+        <td>Foreign GUO flag unavailable</td>
+      </tr>
+      <tr>
+        <td><code>GUO - Also a manager</code></td>
+        <td>Additional founder-operator signal at the GUO level. Supplements <code>SH - Also a manager</code>.</td>
+        <td>Founder signal weaker if SH column is also absent</td>
+      </tr>
+      <tr>
+        <td><code>No of companies in corporate group</code></td>
+        <td>Group size gate. Companies in groups with &gt;25 members are classified as <code>not acquirable</code> in Step 1 and excluded from all scoring — they are almost certainly subsidiaries of large corporates.</td>
+        <td>Large-group exclusion does not fire; large subsidiary companies pass into scoring as if independent</td>
+      </tr>
+      <tr>
+        <td><code>ISH - Name</code>, <code>DUO - Name</code>, <code>CSH - Name</code></td>
+        <td>Additional ownership hierarchy layers (Immediate SH, Domestic Ultimate Owner, Corporate SH). Cross-referenced in Step 1 to confirm independence and detect layered holding structures.</td>
+        <td>Ownership classification relies on SH and GUO only; layered holdings may be missed</td>
+      </tr>
+      <tr>
+        <td><code>No of subsidiaries</code></td>
+        <td>Group complexity below the target company. Passed through to the output as context for diligence.</td>
+        <td>Subsidiary count blank in output</td>
+      </tr>
+      <tr>
+        <td><code>No of branches</code></td>
+        <td>Geographic footprint indicator. Passed through to the output as diligence context.</td>
+        <td>Branch count blank in output</td>
+      </tr>
+    </tbody>
+  </table>
+
 </section>
 
 <!-- ════════════════════════════════════════════════════════

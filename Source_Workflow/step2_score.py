@@ -373,7 +373,7 @@ WEIGHTS = {
     "size":              1.5,   # key financial discriminator
     "margin":            1.5,   # key financial discriminator
     "growth":            2.0,   # rate-based (CAGR or 1-yr); excluded from denominator when None
-    "ownership":         1.5,   # acquirability + succession profile
+    "ownership":         2.5,   # acquirability + succession profile — raised: PE/multinational is a hard blocker
     "employees":         0.5,
 }
 
@@ -537,6 +537,44 @@ _PE_SOFT_PATTERNS = [
     "equity fund", "capital fund",
 ]
 
+# Keywords that appear in Orbis GUO-Type when the ultimate owner is a company,
+# not a natural person.
+_GUO_COMPANY_KEYWORDS = (
+    "industrial", "company", "bank", "financial", "insurance",
+    "mutual", "pension", "private equity", "institutional",
+    "foundation", "public authority", "state", "government",
+    "self owned", "fund",
+)
+_GUO_PE_KEYWORDS = (
+    "private equity", "bank", "financial", "insurance", "mutual", "pension",
+)
+_GUO_INDIVIDUAL_KEYWORDS = (
+    "individual", "named", "famil", "one or more named",
+    "employee", "manager", "director",
+)
+
+
+def _guo_entity_type(guo_type) -> str:
+    """
+    Classify the GUO type field into 'individual', 'company', or 'unknown'.
+
+    Orbis GUO-Type values include strings like "One or more named individuals",
+    "Industrial company", "Bank", "Private equity firms", etc.
+    Returns 'individual' only when the ultimate owner is a natural person.
+    Returns 'company' when it is any kind of legal entity or institution.
+    Returns 'unknown' when the field is blank or unrecognised.
+    """
+    if not guo_type:
+        return "unknown"
+    guo_t = str(guo_type).lower().strip()
+    if not guo_t or guo_t in ("nan", "none"):
+        return "unknown"
+    if any(kw in guo_t for kw in _GUO_INDIVIDUAL_KEYWORDS):
+        return "individual"
+    if any(kw in guo_t for kw in _GUO_COMPANY_KEYWORDS):
+        return "company"
+    return "unknown"
+
 
 def is_family_holding(sh_name: str, guo_type: str, guo_name: str,
                       n_shareholders: int | None) -> bool:
@@ -612,7 +650,10 @@ def score_ownership(entity_type, n_group, n_shareholders, shareholder_type,
     indicates a family holding vehicle in Italian company law. Detect and reclassify
     before scoring.
 
-    Step 2 — score on reclassified type with granular shareholder count table.
+    Step 2 — score on reclassified type. The GUO entity type is the decisive
+    signal for corporate shareholders: if the ultimate owner is a company (not a
+    person), the target is a subsidiary and is not acquirable through a proprietary
+    process. Group size escalates the penalty.
 
     Step 3 — apply manager succession adjustment.
     A shareholder who has already exited management has reduced key-person risk
@@ -623,13 +664,15 @@ def score_ownership(entity_type, n_group, n_shareholders, shareholder_type,
       3.0   2–3 individual shareholders — small family/co-founder, straightforward
       2.5   BvD A independent, no majority shareholder recorded — likely founder-owned SME
       2.0   4–6 individual shareholders — some complexity, workable
-      1.5   Single corporate shareholder (holding vehicle not confirmed) — investigate
+      2.0   Corporate SH, GUO confirmed individual (family structure not pattern-matched)
+      1.5   Corporate SH, GUO unknown — investigate (could still be family vehicle)
       1.5   7–10 individual shareholders — fragmented cap table
       1.0   11+ individual shareholders — institutional-level complexity
-      1.0   PE / institutional owner (explicit or soft-detected)
-      1.0   Corporate shareholder with PE/financial GUO or PE-like name
-      1.0   Multi-entity corporate structure
-      0.0   Large corporate group (>25 entities)
+      1.0   Corporate SH, GUO is a company, small/unknown group
+      0.5   PE / institutional owner (explicit SH type or GUO type = financial/PE)
+      0.5   Corporate SH, GUO is a company, mid-size group (4–10 entities)
+      0.0   Large corporate group (>10 entities) with corporate GUO — multinational subsidiary
+      0.0   Very large group (>25 entities) regardless of GUO type
     """
     sh_type = str(shareholder_type or "unknown").lower().strip()
     bvd     = str(bvd_indicator    or "").strip().upper()
@@ -648,17 +691,17 @@ def score_ownership(entity_type, n_group, n_shareholders, shareholder_type,
     is_controlled  = "controlled" in entity or "sub" in entity
     is_independent = "independent" in entity or "single location" in entity or entity == "guo"
 
-    # ── Hard zero: large corporate group ──────────────────────────────────────
-    if is_controlled and grp is not None and grp > 25:
+    # ── Hard zero: large corporate group — not an SME, not acquirable ─────────
+    if grp is not None and grp > 25:
         return 0.0
 
-    # ── Institutional / PE: competitive process, not proprietary ──────────────
+    # ── Institutional / PE shareholder type (explicit Orbis classification) ───
     if sh_type == "institutional":
-        return 1.0
+        return 0.5
 
     # ── Resolve corporate shareholder: detect Italian family holding vehicles ──
-    # A single corporate shareholder where the GUO is an individual is almost
-    # always a family holding SRL in Italian company law. Reclassify as individual.
+    # A single corporate SH where the GUO is an individual is almost always a
+    # family holding SRL. Reclassify to individual before scoring.
     effective_type = sh_type
     if sh_type == "corporate":
         if is_family_holding(sh_name, guo_type, guo_name, nsh):
@@ -692,20 +735,38 @@ def score_ownership(entity_type, n_group, n_shareholders, shareholder_type,
 
     # ── Corporate shareholder (not reclassified as family holding) ────────────
     if effective_type == "corporate":
-        if nsh is None or nsh <= 1:
-            # Second-pass PE detection: GUO type signals financial/institutional owner
-            guo_t_lower = str(guo_type or "").lower()
-            guo_is_institutional = any(kw in guo_t_lower for kw in
-                ("financial", "bank", "insurance", "mutual", "pension",
-                 "private equity", "institutional"))
-            # Shareholder name matches PE fund naming conventions
-            sh_lower = str(sh_name or "").lower()
-            sh_looks_pe = any(p in sh_lower for p in _PE_SOFT_PATTERNS)
+        sh_lower  = str(sh_name  or "").lower()
+        sh_looks_pe = any(p in sh_lower for p in _PE_SOFT_PATTERNS)
 
-            if guo_is_institutional or sh_looks_pe:
-                return 1.0   # PE / financial owner detected via soft signals
-            return 1.5       # unconfirmed — family holdings already reclassified above
-        return 1.0       # multiple corporate shareholders — hard to reach decision-maker
+        guo_class = _guo_entity_type(guo_type)
+        guo_t_lower = str(guo_type or "").lower()
+        guo_is_pe = any(kw in guo_t_lower for kw in _GUO_PE_KEYWORDS)
+
+        if nsh is None or nsh <= 1:
+            if guo_class == "individual":
+                # GUO is a person but holding not pattern-matched (e.g. complex name,
+                # >2 recorded shareholders). Likely still a family vehicle.
+                return 2.0
+
+            if guo_class == "company":
+                # The ultimate owner is a corporate entity → subsidiary, not founder-owned.
+                if guo_is_pe or sh_looks_pe:
+                    return 0.5   # PE / financial institution — competitive auction only
+                if grp is not None and grp > 10:
+                    return 0.0   # large multinational subsidiary — not acquirable
+                if grp is not None and grp > 3:
+                    return 0.5   # mid-size group subsidiary — very low probability
+                return 1.0       # small group or group size unknown — investigate
+
+            # guo_class == "unknown" (GUO type field is blank in Orbis)
+            if sh_looks_pe:
+                return 0.5
+            if is_controlled and grp is not None and grp > 10:
+                return 0.0   # entity type confirms subsidiary + large group
+            return 1.5       # could still be a family vehicle — flag for manual check
+
+        # Multiple corporate shareholders → complex structure, hard to reach
+        return 1.0
 
     # ── BvD B: semi-independent ───────────────────────────────────────────────
     if bvd.startswith("B"):
@@ -713,9 +774,12 @@ def score_ownership(entity_type, n_group, n_shareholders, shareholder_type,
             return 2.0
         return 1.5
 
-    # ── BvD D: fully owned by one entity (non-individual already filtered above) ─
+    # ── BvD D: fully owned by one entity ─────────────────────────────────────
     if bvd.startswith("D"):
-        return 1.0   # corporate/unknown single owner — visibility low
+        guo_class = _guo_entity_type(guo_type)
+        if guo_class == "company":
+            return 0.5   # confirmed subsidiary with corporate ultimate owner
+        return 1.0       # single owner but nature unclear
 
     # ── Legacy entity_type path (fallback when BvD data is absent) ───────────
     if is_independent:
@@ -1131,17 +1195,31 @@ def main():
         elif sh_t == "corporate" and is_family_holding(sh_n, guo_t, guo_n, nsh_int):
             holding_label = "family_holding_confirmed"
         elif sh_t == "institutional":
-            holding_label = "institutional"
+            holding_label = "institutional_pe"
         elif sh_t == "corporate":
-            guo_t_lower = str(guo_t or "").lower()
-            sh_lower    = str(sh_n  or "").lower()
-            if (any(kw in guo_t_lower for kw in
-                    ("financial", "bank", "insurance", "mutual", "pension",
-                     "private equity", "institutional"))
-                    or any(p in sh_lower for p in _PE_SOFT_PATTERNS)):
-                holding_label = "pe_corporate"
+            guo_t_lower  = str(guo_t or "").lower()
+            sh_lower     = str(sh_n  or "").lower()
+            guo_class    = _guo_entity_type(guo_t)
+            guo_is_pe    = any(kw in guo_t_lower for kw in _GUO_PE_KEYWORDS)
+            sh_looks_pe  = any(p in sh_lower for p in _PE_SOFT_PATTERNS)
+            try:
+                grp_int = int(float(df[col_n_group].iloc[i] if col_n_group else None))
+            except (TypeError, ValueError):
+                grp_int = None
+
+            if guo_class == "individual":
+                holding_label = "corporate_family_unconfirmed"
+            elif guo_class == "company":
+                if guo_is_pe or sh_looks_pe:
+                    holding_label = "pe_or_financial"
+                elif grp_int is not None and grp_int > 10:
+                    holding_label = "multinational_subsidiary"
+                elif grp_int is not None and grp_int > 3:
+                    holding_label = "group_subsidiary"
+                else:
+                    holding_label = "corporate_subsidiary_small"
             else:
-                holding_label = "corporate_unconfirmed"
+                holding_label = "corporate_guo_unknown"
         else:
             holding_label = sh_t  # 'unknown', etc.
 
