@@ -416,16 +416,23 @@ def score_size(ebitda_m: float, revenue_m: float) -> int:
 
 
 def score_margin(margin_pct: float) -> int:
-    """EBITDA margin quality: 1–3."""
+    """
+    EBITDA margin quality: 1–3.
+
+    Sweet spot is 10–30% per Yale 'On the Nature of Economic Characteristics':
+    margins below 10% leave no room for error; margins above 30% are suspect
+    for underinvestment and leave nowhere to go but down.
+      3 = 15–30%  (ideal)
+      2 = 10–15%  (acceptable) or 30–40% (elevated, monitor for underinvestment)
+      1 = <10%    (too thin) or >40% (alarm — likely underinvestment)
+    """
     if pd.isna(margin_pct):
         return 1
-    if margin_pct >= 20.0:
+    if 15.0 <= margin_pct <= 30.0:
         return 3
-    if margin_pct >= 15.0:
+    if (10.0 <= margin_pct < 15.0) or (30.0 < margin_pct <= 40.0):
         return 2
-    if margin_pct >= 10.0:
-        return 1
-    return 1   # below floor — Step 1 may already flag this as review
+    return 1
 
 
 def score_growth(rev_cols_data: list, ebitda_cols_data: list) -> int | None:
@@ -435,7 +442,12 @@ def score_growth(rev_cols_data: list, ebitda_cols_data: list) -> int | None:
     Priority (rev_cols_data newest-first, e.g. [2025, 2024, 2023]):
       1. y0 (index 0) and y2 (index 2) both positive → 2-year CAGR = (y0/y2)^0.5 - 1
       2. y0 null/zero, y1 (index 1) and y2 (index 2) both positive → 1-yr = (y1-y2)/y2
-      3. Fewer than 2 valid revenue years → None (excluded from score denominator)
+      3. Fewer than 2 valid revenue years → 1 (penalised, not excluded)
+
+    Returning 1 for missing data reflects Yale 'On the Nature of Economic
+    Characteristics': "an absence of historical revenue growth makes any
+    go-forward growth strategy less tenable and riskier." Unknown trajectory
+    is a risk signal, not a neutral gap.
 
     Score thresholds: >= 5% → 3 | >= 0% → 2 | < 0% → 1
     """
@@ -455,7 +467,7 @@ def score_growth(rev_cols_data: list, ebitda_cols_data: list) -> int | None:
     elif y0 is None and y1 is not None and y2 is not None:
         rate = (y1 - y2) / y2
     else:
-        return None
+        return 1  # insufficient data — unknown trajectory treated as risk
 
     if rate >= 0.05:
         return 3
