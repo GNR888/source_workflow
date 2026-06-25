@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Source Workflow — Setup & User Guide</title>
+<style>
+  :root {
+    --navy:   #1a2740;
+    --navy2:  #243350;
+    --gold:   #c9a84c;
+    --gold2:  #e8c46a;
+    --light:  #f4f6fa;
+    --white:  #ffffff;
+    --text:   #1e2830;
+    --muted:  #6b7a8d;
+    --border: #dde3ed;
+    --green:  #2d8a5e;
+    --green2: #e8f5ef;
+    --amber:  #b96b0a;
+    --amber2: #fef3e2;
+    --red:    #a32d2d;
+    --red2:   #fdeaea;
+    --blue:   #1d5fa8;
+    --blue2:  #e8f0fb;
+    --radius: 10px;
+    --shadow: 0 2px 12px rgba(26,39,64,0.10);
+    --shadow-lg: 0 6px 32px rgba(26,39,64,0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--light);
+    line-height: 1.65;
+  }
+
+  /* ── Top bar ── */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy);
+    padding: 0 32px;
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  }
+  .topbar-brand {
+    color: var(--white);
+    font-size: 16px; font-weight: 700; letter-spacing: 0.02em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .topbar-brand span { color: var(--gold); }
+  .topbar-sub { color: rgba(255,255,255,0.5); font-size: 12px; margin-top: 1px; }
+  .topbar-nav { display: flex; gap: 4px; }
+  .topbar-nav a {
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    font-size: 13px; padding: 6px 12px; border-radius: 6px;
+    transition: all 0.15s;
+  }
+  .topbar-nav a:hover { background: rgba(255,255,255,0.12); color: var(--white); }
+
+  /* ── Layout ── */
+  .layout { display: flex; min-height: calc(100vh - 56px); }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    width: 240px; flex-shrink: 0;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    position: sticky; top: 56px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+    padding: 24px 0;
+  }
+  .sidebar-section { margin-bottom: 4px; }
+  .sidebar-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    padding: 12px 20px 4px;
+  }
+  .sidebar a {
+    display: block; padding: 7px 20px;
+    color: var(--text); text-decoration: none;
+    font-size: 13px; border-left: 3px solid transparent;
+    transition: all 0.15s;
+  }
+  .sidebar a:hover { background: var(--light); color: var(--navy); border-left-color: var(--gold); }
+  .sidebar a.active { background: var(--blue2); color: var(--blue); border-left-color: var(--blue); font-weight: 600; }
+
+  /* ── Main content ── */
+  .content {
+    flex: 1; padding: 40px 48px 80px;
+    max-width: 960px;
+  }
+
+  /* ── Sections ── */
+  section { margin-bottom: 64px; scroll-margin-top: 80px; }
+  h1 { font-size: 28px; font-weight: 800; color: var(--navy); margin-bottom: 8px; line-height: 1.3; }
+  h2 { font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 16px; margin-top: 40px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+  h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 10px; margin-top: 24px; }
+  h4 { font-size: 14px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; margin-top: 20px; }
+  p { margin-bottom: 14px; color: var(--text); }
+  ul, ol { padding-left: 22px; margin-bottom: 14px; }
+  li { margin-bottom: 6px; }
+  strong { color: var(--navy); }
+  a { color: var(--blue); }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+    border-radius: var(--radius);
+    padding: 40px 44px;
+    margin-bottom: 40px;
+    color: var(--white);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(201,168,76,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero h1 { color: var(--white); font-size: 32px; margin-bottom: 6px; }
+  .hero .hero-sub { color: rgba(255,255,255,0.65); font-size: 15px; margin-bottom: 20px; max-width: 640px; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero-tag {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white); font-size: 12px; padding: 4px 12px; border-radius: 20px;
+  }
+  .hero-tag.gold { background: rgba(201,168,76,0.25); border-color: var(--gold); color: var(--gold2); }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--white); border-radius: var(--radius);
+    border: 1px solid var(--border); padding: 28px 32px;
+    margin-bottom: 20px; box-shadow: var(--shadow);
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .card-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .card.small { padding: 20px 24px; }
+  .card-icon { font-size: 28px; margin-bottom: 10px; }
+  .card h3 { margin-top: 0; }
+
+  /* ── Callouts ── */
+  .callout {
+    border-radius: var(--radius); padding: 16px 20px;
+    margin-bottom: 16px; display: flex; gap: 14px; align-items: flex-start;
+  }
+  .callout-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .callout-body { flex: 1; }
+  .callout-body strong { display: block; margin-bottom: 3px; font-size: 14px; }
+  .callout-body p { margin: 0; font-size: 14px; }
+  .callout.tip { background: var(--green2); border-left: 4px solid var(--green); }
+  .callout.tip .callout-body strong { color: var(--green); }
+  .callout.warning { background: var(--amber2); border-left: 4px solid var(--amber); }
+  .callout.warning .callout-body strong { color: var(--amber); }
+  .callout.info { background: var(--blue2); border-left: 4px solid var(--blue); }
+  .callout.info .callout-body strong { color: var(--blue); }
+  .callout.important { background: #f0ebff; border-left: 4px solid #7c3aed; }
+  .callout.important .callout-body strong { color: #7c3aed; }
+
+  /* ── Code blocks ── */
+  .code-block {
+    background: #1a2740; border-radius: var(--radius);
+    padding: 20px 24px; margin-bottom: 16px;
+    overflow-x: auto; position: relative;
+  }
+  .code-block pre {
+    color: #e2e8f0; font-family: "SF Mono", "Fira Code", Consolas, monospace;
+    font-size: 13px; line-height: 1.7; white-space: pre;
+  }
+  .code-block .comment { color: #6b8fa8; }
+  .code-block .cmd { color: #86efac; }
+  .code-block .flag { color: #fbbf24; }
+  .code-block .val { color: #f9a8d4; }
+  .code-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 6px;
+  }
+  code {
+    font-family: "SF Mono", "Fira Code", Consolas, monospace;
+    background: rgba(26,39,64,0.07); color: var(--navy);
+    padding: 2px 6px; border-radius: 4px; font-size: 13px;
+  }
+
+  /* ── Pipeline flow ── */
+  .pipeline-flow {
+    display: flex; align-items: stretch; gap: 0;
+    margin: 24px 0; overflow-x: auto; padding-bottom: 4px;
+  }
+  .pipeline-step {
+    flex: 1; min-width: 130px;
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 0; padding: 18px 14px 16px;
+    text-align: center; position: relative;
+  }
+  .pipeline-step:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+  .pipeline-step:last-child  { border-radius: 0 var(--radius) var(--radius) 0; }
+  .pipeline-step + .pipeline-step { border-left: none; }
+  .pipeline-step .step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--navy); color: var(--white);
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 10px;
+  }
+  .pipeline-step.highlight .step-num { background: var(--gold); color: var(--navy); }
+  .pipeline-step .step-name { font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .pipeline-step .step-desc { font-size: 11px; color: var(--muted); line-height: 1.4; }
+  .pipeline-step::after {
+    content: '→'; position: absolute; right: -12px; top: 50%;
+    transform: translateY(-50%); z-index: 2;
+    color: var(--muted); font-size: 16px; font-weight: 300;
+    background: var(--light); padding: 2px 0;
+  }
+  .pipeline-step:last-child::after { display: none; }
+
+  /* ── Step detail cards ── */
+  .step-card {
+    background: var(--white); border-radius: var(--radius);
+    border: 1px solid var(--border); margin-bottom: 16px;
+    overflow: hidden; box-shadow: var(--shadow);
+  }
+  .step-card-header {
+    padding: 18px 24px; display: flex; align-items: center; gap: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .step-badge {
+    width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+    background: var(--navy); color: var(--white);
+    font-size: 14px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-card-title { flex: 1; }
+  .step-card-title h3 { margin: 0 0 2px; font-size: 16px; }
+  .step-card-title .step-file { font-size: 12px; color: var(--muted); font-family: monospace; }
+  .step-card-body { padding: 20px 24px; }
+  .step-io { display: flex; gap: 24px; margin-top: 14px; }
+  .step-io-box { flex: 1; background: var(--light); border-radius: 8px; padding: 12px 16px; }
+  .step-io-box h4 { font-size: 11px; margin-bottom: 6px; }
+  .step-io-box ul { margin: 0; padding-left: 16px; }
+  .step-io-box li { font-size: 13px; margin-bottom: 3px; color: var(--muted); }
+
+  /* ── Score dimensions ── */
+  .score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+  .score-row {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--light); border-radius: 8px; padding: 10px 14px;
+  }
+  .score-dim { flex: 1; font-size: 13px; font-weight: 600; color: var(--navy); }
+  .score-weight {
+    font-size: 12px; font-weight: 700; padding: 3px 8px;
+    border-radius: 12px; background: var(--navy); color: var(--white);
+  }
+  .score-weight.high { background: var(--gold); color: var(--navy); }
+  .score-desc { font-size: 12px; color: var(--muted); }
+
+  /* ── Tier cards ── */
+  .tier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  .tier-card { border-radius: var(--radius); padding: 20px 22px; border: 1px solid; }
+  .tier-card h3 { font-size: 15px; margin-bottom: 6px; }
+  .tier-card p { font-size: 13px; margin-bottom: 0; }
+  .tier-card .tier-threshold { font-size: 12px; font-weight: 700; opacity: 0.75; margin-bottom: 8px; display: block; }
+  .tier1 { background: #e8f5ef; border-color: #2d8a5e; }
+  .tier1 h3 { color: #2d8a5e; }
+  .tier2 { background: var(--blue2); border-color: var(--blue); }
+  .tier2 h3 { color: var(--blue); }
+  .tier3 { background: var(--amber2); border-color: var(--amber); }
+  .tier3 h3 { color: var(--amber); }
+  .tier4 { background: var(--red2); border-color: var(--red); }
+  .tier4 h3 { color: var(--red); }
+
+  /* ── Config section ── */
+  .config-split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 16px 0; }
+  .config-box { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; }
+  .config-box .config-tag {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 3px 8px; border-radius: 4px; margin-bottom: 10px;
+    background: var(--navy); color: var(--white);
+  }
+
+  /* ── Claude prompts ── */
+  .prompt-example {
+    background: var(--white); border-radius: var(--radius);
+    border: 1px solid var(--border); margin-bottom: 16px; overflow: hidden;
+  }
+  .prompt-header {
+    background: #f0f4ff; padding: 10px 18px;
+    font-size: 12px; font-weight: 600; color: var(--blue);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .prompt-body { padding: 16px 18px; }
+  .prompt-user {
+    background: var(--navy); color: var(--white);
+    border-radius: 12px 12px 12px 4px;
+    padding: 12px 16px; font-size: 14px; line-height: 1.5;
+    margin-bottom: 12px; display: inline-block; max-width: 90%;
+  }
+  .prompt-claude {
+    background: var(--light); border: 1px solid var(--border);
+    border-radius: 12px 12px 4px 12px;
+    padding: 12px 16px; font-size: 13px; line-height: 1.5; color: var(--muted);
+    margin-left: auto; max-width: 90%; display: block;
+  }
+
+  /* ── Step-by-step numbered list ── */
+  .steps-list { list-style: none; padding: 0; }
+  .steps-list li {
+    display: flex; gap: 16px; margin-bottom: 20px; align-items: flex-start;
+  }
+  .steps-list .step-n {
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    background: var(--navy); color: var(--white);
+    font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .steps-list .step-content h3 { margin-top: 0; font-size: 15px; }
+  .steps-list .step-content p { font-size: 14px; margin-bottom: 8px; }
+
+  /* ── Partner tags ── */
+  .partner-tag {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 10px; margin-right: 4px;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .tag-bri { background: #fce7f3; color: #be185d; }
+  .tag-pete { background: #e0f2fe; color: #0369a1; }
+  .tag-jp { background: #f0fdf4; color: #15803d; }
+  .tag-all { background: var(--navy); color: var(--white); }
+
+  /* ── Table ── */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px; }
+  th { background: var(--navy); color: var(--white); padding: 10px 14px; text-align: left; font-weight: 600; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: var(--light); }
+
+  /* ── Checklist ── */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check { width: 20px; height: 20px; border-radius: 50%; background: var(--green2);
+    color: var(--green); font-size: 12px; display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0; font-weight: 700; margin-top: 1px; }
+
+  /* ── Divider ── */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .content { padding: 24px 20px 60px; }
+    .card-grid, .config-split, .tier-grid, .score-grid { grid-template-columns: 1fr; }
+    .step-io { flex-direction: column; }
+    .card-grid-3 { grid-template-columns: 1fr; }
+    .topbar-nav { display: none; }
+    .pipeline-flow { flex-direction: column; }
+    .pipeline-step { border-radius: 0; border-left: 1px solid var(--border) !important; border-right: 1px solid var(--border) !important; }
+    .pipeline-step:first-child { border-radius: var(--radius) var(--radius) 0 0; border-top: 1px solid var(--border) !important; }
+    .pipeline-step:last-child  { border-radius: 0 0 var(--radius) var(--radius); border-bottom: 1px solid var(--border) !important; }
+    .pipeline-step::after { content: '↓'; right: unset; left: 50%; top: unset; bottom: -14px; transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ TOP BAR -->
+<nav class="topbar">
+  <div class="topbar-brand">
+    <span>⬡</span>
+    <div>
+      Source Workflow
+      <div class="topbar-sub">Search Fund Sourcing Pipeline — User Guide</div>
+    </div>
+  </div>
+  <div class="topbar-nav">
+    <a href="#overview">Overview</a>
+    <a href="#setup">Setup</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#running">Running it</a>
+    <a href="#output">The output</a>
+    <a href="#customising">Claude Code</a>
+  </div>
+</nav>
+
+<div class="layout">
+
+<!-- ═══════════════════════════════════════════════════════ SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-label">Start here</div>
+    <a href="#overview">What is this?</a>
+    <a href="#whatyouneed">What you need</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Getting set up</div>
+    <a href="#install-python">1. Install Python</a>
+    <a href="#install-packages">2. Install packages</a>
+    <a href="#get-apikey">3. Get your API key</a>
+    <a href="#download-github">4. Download from GitHub</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">The pipeline</div>
+    <a href="#pipeline">How it works</a>
+    <a href="#step1">Step 1 — Import</a>
+    <a href="#step2">Step 2 — Score</a>
+    <a href="#step2b">Step 2b — Partner fit</a>
+    <a href="#step4">Step 4 — Websites</a>
+    <a href="#step5">Step 5 — Output</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Config files</div>
+    <a href="#niche-config">niche_config.json</a>
+    <a href="#partner-profile">partner_profile.yaml</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Running it</div>
+    <a href="#running">The run command</a>
+    <a href="#output">Reading the output</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Customising</div>
+    <a href="#customising">Claude Code basics</a>
+    <a href="#prompt-recipes">Prompt recipes</a>
+    <a href="#golden-rules">Golden rules</a>
+  </div>
+</aside>
+
+<!-- ═══════════════════════════════════════════════════════ MAIN -->
+<main class="content">
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <h1>Source Workflow</h1>
+  <p class="hero-sub">An AI-powered pipeline that takes a raw Orbis export and turns it into a prioritised, tiered deal shortlist — with scoring, website analysis, partner fit, and a ready-to-use Excel output.</p>
+  <div class="hero-tags">
+    <span class="hero-tag gold">For Briano, Pete &amp; JP</span>
+    <span class="hero-tag">No coding required</span>
+    <span class="hero-tag">Fully customisable</span>
+    <span class="hero-tag">Runs locally on your Mac</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     SECTION 1 — OVERVIEW
+     ══════════════════════════════════════════════════════ -->
+<section id="overview">
+  <h2>What is this?</h2>
+
+  <p>Every week you export a list of companies from Orbis or AIDA. That file might have 200, 300, or 500 rows. Manually reviewing each one to decide whether it is worth emailing takes hours. The Source Workflow does that review for you — automatically and consistently — in about 15 minutes.</p>
+
+  <p>Here is what it does in plain English:</p>
+
+  <ol>
+    <li>It takes your raw Orbis export and removes any companies you have already seen before.</li>
+    <li>It scores every remaining company on seven dimensions — industry quality, revenue model, size, margin, growth, ownership, and employee count — and gives each one a number out of 100.</li>
+    <li>It checks whether each company fits each partner's personal sector knowledge and background.</li>
+    <li>It visits each company's website using Claude AI and reads it, looking for evidence of recurring revenue, contract language, and customer type.</li>
+    <li>It produces a clean Excel file divided into four tiers: <strong>send outreach now</strong>, <strong>monitor</strong>, <strong>needs manual review</strong>, and <strong>hard excluded</strong>.</li>
+    <li>It adds a dashboard tab showing the funnel, key statistics, and how your batch compares to IESE benchmarks for search fund targets.</li>
+  </ol>
+
+  <div class="callout tip">
+    <div class="callout-icon">💡</div>
+    <div class="callout-body">
+      <strong>The key idea</strong>
+      <p>You do not need to understand the code to use this pipeline or to change it. If you want to change something — different scoring weights, a new niche, an adjusted size threshold — you just describe it in plain English to Claude Code, and it makes the change for you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SECTION 2 — WHAT YOU NEED
+     ══════════════════════════════════════════════════════ -->
+<section id="whatyouneed">
+  <h2>What you need</h2>
+
+  <div class="card-grid">
+    <div class="card small">
+      <div class="card-icon">🐍</div>
+      <h3>Python 3.10 or newer</h3>
+      <p style="font-size:13px;color:var(--muted)">The programming language the pipeline is written in. Free to download.</p>
+    </div>
+    <div class="card small">
+      <div class="card-icon">🔑</div>
+      <h3>Anthropic API key</h3>
+      <p style="font-size:13px;color:var(--muted)">Lets the pipeline use Claude AI to read company websites. You get this from Anthropic.</p>
+    </div>
+    <div class="card small">
+      <div class="card-icon">📦</div>
+      <h3>A few Python packages</h3>
+      <p style="font-size:13px;color:var(--muted)">Small add-ons for Python. Installed with a single command — covered below.</p>
+    </div>
+    <div class="card small">
+      <div class="card-icon">🤖</div>
+      <h3>Claude Code (optional)</h3>
+      <p style="font-size:13px;color:var(--muted)">The tool you use to customise the pipeline without writing code yourself. Highly recommended.</p>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <div class="callout-icon">ℹ️</div>
+    <div class="callout-body">
+      <strong>Mac users</strong>
+      <p>All of this runs natively on a Mac. Python and the Terminal are already available on your computer — you just need to install them properly and add the packages. The instructions below take you through this step by step.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SECTION 3 — SETUP
+     ══════════════════════════════════════════════════════ -->
+<section id="setup">
+  <h2>Getting set up</h2>
+
+  <!-- Step 1: Python -->
+  <div class="step-card" id="install-python">
+    <div class="step-card-header">
+      <div class="step-badge">1</div>
+      <div class="step-card-title">
+        <h3>Install Python</h3>
+        <div class="step-file">python.org/downloads</div>
+      </div>
+    </div>
+    <div class="step-card-body">
+      <ol>
+        <li>Go to <strong>python.org/downloads</strong> and download the latest version (anything marked 3.10 or higher).</li>
+        <li>Open the downloaded file and follow the installer. Accept all defaults.</li>
+        <li>When the installer finishes, open <strong>Terminal</strong> (press Cmd + Space, type "Terminal", press Enter).</li>
+        <li>Type the following and press Enter. If it prints a version number starting with 3, you are done.</li>
+      </ol>
+      <div class="code-block">
+        <pre><span class="cmd">python3 --version</span>
+<span class="comment"># Should print something like: Python 3.12.1</span></pre>
+      </div>
+      <div class="callout tip">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <strong>Tip: use the Terminal for everything in this guide</strong>
+          <p>The Terminal is the black or white text window on your Mac. Every command in this guide is typed there and run by pressing Enter. If you have never used it before, do not worry — you are just copying and pasting short lines of text.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2: Packages -->
+  <div class="step-card" id="install-packages">
+    <div class="step-card-header">
+      <div class="step-badge">2</div>
+      <div class="step-card-title">
+        <h3>Install the required packages</h3>
+        <div class="step-file">One command installs everything</div>
+      </div>
+    </div>
+    <div class="step-card-body">
+      <p>Python needs a few add-on libraries to run the pipeline. Install them all at once by pasting this into your Terminal:</p>
+      <div class="code-block">
+        <pre><span class="cmd">pip3 install anthropic pandas openpyxl pyyaml requests beautifulsoup4</span></pre>
+      </div>
+      <p>You will see a lot of text scroll past as things download. Wait until it finishes (usually under a minute) and returns to a normal prompt. You only need to do this once per computer.</p>
+    </div>
+  </div>
+
+  <!-- Step 3: API Key -->
+  <div class="step-card" id="get-apikey">
+    <div class="step-card-header">
+      <div class="step-badge">3</div>
+      <div class="step-card-title">
+        <h3>Set your Anthropic API key</h3>
+        <div class="step-file">Required for Steps 4 and 5 (website reading + rationales)</div>
+      </div>
+    </div>
+    <div class="step-card-body">
+      <p>The pipeline uses Claude AI to read company websites. To do this, it needs an API key — a secret password that identifies your account to Anthropic's servers.</p>
+      <ol>
+        <li>Go to <strong>console.anthropic.com</strong>, create an account or log in.</li>
+        <li>Click <strong>API Keys</strong> in the left menu and create a new key. Copy it — it looks like <code>sk-ant-api03-...</code></li>
+        <li>In your Terminal, paste this command, replacing <code>YOUR_KEY_HERE</code> with what you copied:</li>
+      </ol>
+      <div class="code-block">
+        <pre><span class="comment"># macOS — add to your shell profile so it persists after restarts</span>
+<span class="cmd">echo 'export ANTHROPIC_API_KEY="</span><span class="val">sk-ant-api03-your-key-here</span><span class="cmd">"' >> ~/.zshrc && source ~/.zshrc</span></pre>
+      </div>
+      <p>To verify it worked, type:</p>
+      <div class="code-block">
+        <pre><span class="cmd">echo $ANTHROPIC_API_KEY</span>
+<span class="comment"># Should print your key back to you</span></pre>
+      </div>
+      <div class="callout warning">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-body">
+          <strong>Keep your key private</strong>
+          <p>Never share your API key or commit it to GitHub. Treat it like a password. Each partner should get their own key — usage is billed per key.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 4: GitHub -->
+  <div class="step-card" id="download-github">
+    <div class="step-card-header">
+      <div class="step-badge">4</div>
+      <div class="step-card-title">
+        <h3>Download the pipeline from GitHub</h3>
+        <div class="step-file">Clone the repository to your computer</div>
+      </div>
+    </div>
+    <div class="step-card-body">
+      <p>The pipeline lives in a GitHub repository. "Cloning" it means downloading a complete copy to your computer. You only do this once.</p>
+
+      <h4>Option A — Using the Terminal (recommended)</h4>
+      <ol>
+        <li>Open Terminal.</li>
+        <li>Navigate to where you want to put the folder. For example, your Desktop:</li>
+      </ol>
+      <div class="code-block">
+        <pre><span class="cmd">cd ~/Desktop</span></pre>
+      </div>
+      <ol start="3">
+        <li>Clone the repository (Giulio will send you the exact URL — paste it in place of the placeholder below):</li>
+      </ol>
+      <div class="code-block">
+        <pre><span class="cmd">git clone </span><span class="val">https://github.com/GNR888/source-workflow.git</span>
+<span class="comment"># This creates a new folder called source-workflow on your Desktop</span></pre>
+      </div>
+      <ol start="4">
+        <li>Move into that folder — you will run all pipeline commands from here:</li>
+      </ol>
+      <div class="code-block">
+        <pre><span class="cmd">cd source-workflow/Source_Workflow</span></pre>
+      </div>
+
+      <h4>Option B — Download as a ZIP</h4>
+      <p>If you are uncomfortable with Git, go to the GitHub page, click the green <strong>Code</strong> button, then <strong>Download ZIP</strong>. Unzip it somewhere sensible (e.g. your Desktop). You will need to navigate to the <code>Source_Workflow</code> folder in Terminal before running anything.</p>
+
+      <div class="callout tip">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <strong>Getting future updates</strong>
+          <p>When Giulio updates the pipeline (new features, bug fixes), you can pull the latest version by opening Terminal, navigating to your source-workflow folder, and typing <code>git pull</code>. Your outputs and data files are never affected — they are gitignored.</p>
+        </div>
+      </div>
+
+      <h4>Confirm everything is in place</h4>
+      <p>Type the following in Terminal. You should see a list of <code>.py</code> files and the two config files:</p>
+      <div class="code-block">
+        <pre><span class="cmd">ls</span>
+<span class="comment"># Should show: run_pipeline.py, step1_import.py, step2_score.py,
+# niche_config.json, partner_profile.yaml, etc.</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SECTION 4 — INPUTS
+     ══════════════════════════════════════════════════════ -->
+<section id="inputs">
+  <h2>Your two inputs</h2>
+
+  <p>Every time you run the pipeline you need two files. Nothing else.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+        <div style="width:36px;height:36px;background:var(--green2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;">📥</div>
+        <h3 style="margin:0">Orbis / AIDA export</h3>
+      </div>
+      <p style="font-size:14px">The raw list of companies you just downloaded from Orbis or AIDA. An Excel file (<code>.xlsx</code>) with one company per row and their financials, NACE codes, ownership, and website addresses.</p>
+      <p style="font-size:13px;color:var(--muted)">This is your raw material — it changes every run. Name it anything you like.</p>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+        <div style="width:36px;height:36px;background:var(--blue2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;">🗄️</div>
+        <h3 style="margin:0">Master database</h3>
+      </div>
+      <p style="font-size:14px">The running list of every company the fund has ever reviewed. Usually a CSV file. The pipeline checks each new company against this list and removes any duplicates before scoring.</p>
+      <p style="font-size:13px;color:var(--muted)">This grows over time. Keep it updated. The pipeline never overwrites it — it only reads from it.</p>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <div class="callout-icon">ℹ️</div>
+    <div class="callout-body">
+      <strong>Where to put your input files</strong>
+      <p>They can live anywhere on your computer. You just tell the pipeline where they are when you run it. Keeping them in a clear folder like <code>~/Desktop/Sourcing/Orbis exports/</code> makes life easier.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SECTION 5 — THE PIPELINE
+     ══════════════════════════════════════════════════════ -->
+<section id="pipeline">
+  <h2>How the pipeline works</h2>
+
+  <p>The pipeline runs through seven steps in sequence. Each step takes the output of the previous one and adds to it. You never have to run these individually — <code>run_pipeline.py</code> orchestrates all of them automatically.</p>
+
+  <div class="pipeline-flow">
+    <div class="pipeline-step">
+      <div class="step-num">1</div>
+      <div class="step-name">Import</div>
+      <div class="step-desc">Deduplicate &amp; classify</div>
+    </div>
+    <div class="pipeline-step highlight">
+      <div class="step-num">2</div>
+      <div class="step-name">Score</div>
+      <div class="step-desc">0–100 quality score</div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-num">2b</div>
+      <div class="step-name">Partner fit</div>
+      <div class="step-desc">Per-partner matching</div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-num">3</div>
+      <div class="step-name">URLs</div>
+      <div class="step-desc">Usually skipped</div>
+    </div>
+    <div class="pipeline-step highlight">
+      <div class="step-num">4</div>
+      <div class="step-name">Websites</div>
+      <div class="step-desc">AI reads each site</div>
+    </div>
+    <div class="pipeline-step highlight">
+      <div class="step-num">5</div>
+      <div class="step-name">Output</div>
+      <div class="step-desc">4-tier Excel + Dashboard</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- STEP 1 -->
+  <div class="step-card" id="step1">
+    <div class="step-card-header">
+      <div class="step-badge" style="background:#4a6fa5">1</div>
+      <div class="step-card-title">
+        <h3>Step 1 — Import &amp; Classify</h3>
+        <div class="step-file">step1_import.py</div>
+      </div>
+    </div>
+    <div class="step-card-body">
+      <p><strong>What it does in plain English:</strong> Takes your raw Orbis export, compares every company against the master database, and removes any you have already seen. For the remaining companies, it reads their NACE industry code and assigns a preliminary revenue model category (for example: recurring service vs. transactional project work).</p>
+
+      <p>It also applies a first pass of financial filtering — companies with clearly missing financials, extreme revenue decline, or very low margins are flagged as <code>declining</code> at this stage, before any deeper work is done on them.</p>
+
+      <div class="step-io">
+        <div class="step-io-box">
+          <h4>📥 Takes in</h4>
+          <ul>
+            <li>Your Orbis export (.xlsx)</li>
+            <li>Your master database (.csv or .xlsx)</li>
+          </ul>
+        </div>
+        <div class="step-io-box">
+          <h4>📤 Produces</h4>
+          <ul>
+            <li><code>step1_processed.xlsx</code></li>
+            <li>One row per company, with duplicates removed and initial classification added</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <div class="callout-icon">ℹ️</div>
+        <div class="callout-body">
+          <strong>The preliminary_status column</strong>
+          <p>After Step 1, each company has a <code>preliminary_status</code>: <code>pass</code> (moves forward), <code>duplicate</code> (already in master database), or <code>declining</code> (filtered out on financials). The dashboard uses these counts to build the funnel bar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-card" id="step2">
+    <div class="step-card-header">
+      <div class="step-badge" style="background:var(--gold);color:var(--navy)">2</div>
+      <div class="step-card-title">
+        <h3>Step 2 — Score</h3>
+        <div class="step-file">step2_score.py</div>
+      </div>
+    </div>
+    <div class="step-card-body">
+      <p><strong>What it does in plain English:</strong> Gives each company a score out of 100. The score is built from seven separate dimensions, each scored 1–3 and then weighted and combined. A higher weight means that dimension matters more to the overall score.</p>
+
+      <div class="score-grid">
+        <div class="score-row">
+          <div>
+            <div class="score-dim">Revenue quality</div>
+            <div class="score-desc">Contractual recurring → transactional. Highest weight because predictable revenue is the single most important criterion.</div>
+          </div>
+          <div class="score-weight high">×2.5</div>
+        </div>
+        <div class="score-row">
+          <div>
+            <div class="score-dim">Growth</div>
+            <div class="score-desc">CAGR or year-on-year revenue growth. If data is missing, scores <strong>1 (minimum)</strong> — unknown trajectory is treated as a risk, not a neutral gap. Per Yale: <em>"an absence of historical growth makes any go-forward strategy less tenable and riskier."</em></div>
+          </div>
+          <div class="score-weight high">×2.0</div>
+        </div>
+        <div class="score-row">
+          <div>
+            <div class="score-dim">Industry</div>
+            <div class="score-desc">How attractive is the NACE code? Recurring compliance services score highest; commodity manufacturing scores lowest.</div>
+          </div>
+          <div class="score-weight">×1.5</div>
+        </div>
+        <div class="score-row">
+          <div>
+            <div class="score-dim">Margin</div>
+            <div class="score-desc">EBITDA margin %. The scoring is two-sided: <strong>15–30% = 3</strong> (ideal sweet spot), <strong>10–15% or 30–40% = 2</strong> (acceptable but watch it), <strong>&lt;10% or &gt;40% = 1</strong> (problem in either direction). Per Yale: margins above 30% may reflect underinvestment — "if a business has excessively high margins, they can move in only one direction — down."</div>
+          </div>
+          <div class="score-weight">×1.5</div>
+        </div>
+        <div class="score-row">
+          <div>
+            <div class="score-dim">Size</div>
+            <div class="score-desc">EBITDA and revenue vs. the fund's target range (€0.6M–€9M EBITDA, €3M–€40M revenue).</div>
+          </div>
+          <div class="score-weight">×1.5</div>
+        </div>
+        <div class="score-row">
+          <div>
+            <div class="score-dim">Ownership</div>
+            <div class="score-desc">Is the company founder or family owned? PE-backed companies are scored down because they are unlikely to sell to a search fund at a reasonable price.</div>
+          </div>
+          <div class="score-weight">×1.5</div>
+        </div>
+        <div class="score-row">
+          <div>
+            <div class="score-dim">Employees</div>
+            <div class="score-desc">Headcount check — very small teams and very large teams are both flagged.</div>
+          </div>
+          <div class="score-weight">×0.5</div>
+        </div>
+      </div>
+
+      <p>An optional bonus dimension, <strong>EBITDA trend</strong> (is EBITDA growing or declining year over year?), is added when prior-year EBITDA data is available in the export.</p>
+
+      <p>If you pass a <code>--niche</code> flag (e.g. <code>--niche TIC</code>), Step 2 also annotates each company with that niche's name, indicative score range, and a flag showing whether its NACE code is outside the niche's core codes.</p>
+
+      <div class="step-io">
+        <div class="step-io-box">
+          <h4>📥 Takes in</h4>
+          <ul>
+            <li><code>step1_processed.xlsx</code></li>
+          </ul>
+        </div>
+        <div class="step-io-box">
+          <h4>📤 Produces</h4>
+          <ul>
+            <li><code>step2_scored.xlsx</code> — all companies with scores</li>
+            <li><code>step2_send_list.xlsx</code> — companies above the send threshold, ready for Step 3</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2b -->
+  <div class="step-card" id="step2b">
+    <div class="step-card-header">
+      <div class="step-badge" style="background:#5a3fa5">2b</div>
+      <div class="step-card-title">
+        <h3>Step 2b — Partner Fit</h3>
+        <div class="step-file">step2_partner_fit.py — reads partner_profile.yaml</div>
+      </div>
+    </div>
+    <div class="step-card-body">
+      <p><strong>What it does in plain English:</strong> For each company, it independently asks: which partner is the best natural fit for this business, and how strong is that fit? It scores sector alignment, keyword relevance, size fit, revenue model fit, and international signals separately for each of the three partners, then flags the best match.</p>
+
+      <div class="card-grid-3">
+        <div class="card small" style="border-top:3px solid #be185d;">
+          <span class="partner-tag tag-bri">Briano</span>
+          <p style="font-size:13px;margin-top:8px;color:var(--muted)">Luxury, HoReCa, pharma APIs, cruise/nautical, ski, food &amp; beverage, furniture, interior design.</p>
+        </div>
+        <div class="card small" style="border-top:3px solid #0369a1;">
+          <span class="partner-tag tag-pete">Pete</span>
+          <p style="font-size:13px;margin-top:8px;color:var(--muted)">Healthcare, medtech, dental, eyewear/optical, sports &amp; fitness activities.</p>
+        </div>
+        <div class="card small" style="border-top:3px solid #15803d;">
+          <span class="partner-tag tag-jp">JP</span>
+          <p style="font-size:13px;margin-top:8px;color:var(--muted)">Packaging, infrastructure services, security &amp; surveillance, elevators, aeronautics, calibration &amp; metrology, animal feed.</p>
+        </div>
+      </div>
+
+      <p>The output adds a <code>best_partner_match</code> column and a <code>partner_fit_score</code> to each company. These appear alongside the quality score in Tier 1 and Tier 2 of the final Excel.</p>
+
+      <div class="callout tip">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <strong>This step always runs — you don't need to activate it</strong>
+          <p>Partner fit scoring runs automatically every time, using <code>partner_profile.yaml</code>. To add yourself as a partner, update a sector, or adjust the weights, see the Customising section below.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step-card">
+    <div class="step-card-header">
+      <div class="step-badge" style="background:var(--muted)">3</div>
+      <div class="step-card-title">
+        <h3>Step 3 — URL Verification</h3>
+        <div class="step-file">step3_url_verifier.py — skipped by default</div>
+      </div>
+    </div>
+    <div class="step-card-body">
+      <p><strong>What it does:</strong> Verifies that the website URL in the Orbis export actually belongs to the listed company (not a wrong match or stale link). This step is skipped by default because Orbis URLs are generally reliable. The pipeline uses them as-is.</p>
+      <p>If you ever run a batch where Orbis URLs are missing or unreliable, you can activate this step with <code>--no-skip-urls</code>.</p>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step-card" id="step4">
+    <div class="step-card-header">
+      <div class="step-badge" style="background:var(--gold);color:var(--navy)">4</div>
+      <div class="step-card-title">
+        <h3>Step 4 — Website Scraping &amp; Classification</h3>
+        <div class="step-file">step4_website_screener.py — uses Claude AI</div>
+      </div>
+    </div>
+    <div class="step-card-body">
+      <p><strong>What it does in plain English:</strong> The pipeline visits each company's website, reads the text, and asks Claude AI to answer a set of questions about the business. This is the most powerful enrichment step — it can often distinguish between a recurring-contract service company and a project-by-project one, even when the NACE code looks similar for both.</p>
+
+      <p>For each company, Step 4 extracts:</p>
+      <ul>
+        <li><strong>What they sell</strong> — a plain description of the product or service</li>
+        <li><strong>Customer type</strong> — B2B, B2C, or mixed</li>
+        <li><strong>Revenue signals</strong> — words and phrases suggesting recurring income (e.g. "contratto", "canone", "manutenzione programmata") vs. transactional income (e.g. "progetto su misura", "installazione unica")</li>
+        <li><strong>International signals</strong> — export activity, foreign customers, English content</li>
+        <li><strong>A final revenue quality classification</strong> — contractual_recurring, noncontractual_recurring, repeat, transactional, or unknown</li>
+      </ul>
+
+      <p>When the scrape is successful, this classification can override the NACE-based revenue quality score from Step 2, making the final score more accurate.</p>
+
+      <div class="step-io">
+        <div class="step-io-box">
+          <h4>⏱ Typical time</h4>
+          <ul>
+            <li>~4–8 seconds per company</li>
+            <li>100 companies ≈ 10–15 minutes</li>
+            <li>Can be skipped for a quick preview run</li>
+          </ul>
+        </div>
+        <div class="step-io-box">
+          <h4>⚠️ What can go wrong</h4>
+          <ul>
+            <li>Website is down or has no text (scrape_failed)</li>
+            <li>Website exists but gives no revenue signal (unknown)</li>
+            <li>Both cases land in Tier 3 for manual review</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <strong>Fast mode — skip website scraping for a quick preview</strong>
+          <p>Add <code>--skip-website --no-rationale</code> to your run command. The pipeline finishes in under a minute, scoring is based on financials and NACE only. Good for a first pass to see which companies are even in range before committing to the full run.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step-card" id="step5">
+    <div class="step-card-header">
+      <div class="step-badge" style="background:var(--green)">5</div>
+      <div class="step-card-title">
+        <h3>Step 5 — Final Output &amp; Dashboard</h3>
+        <div class="step-file">step5_final_output.py + step5_dashboard.py</div>
+      </div>
+    </div>
+    <div class="step-card-body">
+      <p><strong>What it does in plain English:</strong> Takes everything computed so far, applies the final composite score, assigns every company to one of four tiers, and writes the polished Excel file. It also asks Claude AI to write a one-paragraph rationale for each Tier 1 company. The dashboard tab is then injected automatically.</p>
+
+      <p>The composite score in Step 5 combines the Step 2 quality score with the website revenue classification from Step 4. A company that scored well on financials but whose website revealed clearly transactional revenue is downgraded. One that scored moderately but shows strong recurring contract language is upgraded.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SECTION 6 — CONFIG FILES
+     ══════════════════════════════════════════════════════ -->
+<section id="config">
+  <h2>Your two config files</h2>
+
+  <p>Two files control the behaviour of the pipeline without you ever needing to edit the code directly. Think of them as the dials you turn to point the pipeline at a specific sector or customise it for your team.</p>
+
+  <div class="config-split">
+
+    <!-- niche_config.json -->
+    <div class="config-box" id="niche-config">
+      <span class="config-tag">niche_config.json</span>
+      <h3 style="margin-top:10px">What sector are you sourcing right now?</h3>
+      <p style="font-size:14px">Defines the 11 target niches the fund focuses on. Each niche entry contains:</p>
+      <ul style="font-size:13px;color:var(--muted)">
+        <li>A display name and thesis summary</li>
+        <li>An indicative score range (e.g. 82–88)</li>
+        <li>The core NACE codes for that niche</li>
+        <li>Italian keywords to look for on websites</li>
+      </ul>
+      <div style="margin-top:12px;padding:12px;background:var(--light);border-radius:8px;font-size:13px">
+        <strong>Current niches:</strong><br>
+        <code style="font-size:11px">TIC</code> &nbsp;
+        <code style="font-size:11px">fire_safety</code> &nbsp;
+        <code style="font-size:11px">energy_services</code> &nbsp;
+        <code style="font-size:11px">vertical_software</code> &nbsp;
+        <code style="font-size:11px">managed_it</code> &nbsp;
+        <code style="font-size:11px">automation_retrofit</code> &nbsp;
+        <code style="font-size:11px">waste_environmental</code> &nbsp;
+        <code style="font-size:11px">healthcare_providers</code> &nbsp;
+        <code style="font-size:11px">mro_distribution</code> &nbsp;
+        <code style="font-size:11px">agri_food</code> &nbsp;
+        <code style="font-size:11px">water_treatment</code>
+      </div>
+      <div class="callout info" style="margin-top:14px;margin-bottom:0">
+        <div class="callout-icon">ℹ️</div>
+        <div class="callout-body">
+          <strong>How to activate a niche</strong>
+          <p>Add <code>--niche TIC</code> (or any key) to your run command. Without this flag, niche context is simply not applied — the pipeline still runs fully.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- partner_profile.yaml -->
+    <div class="config-box" id="partner-profile">
+      <span class="config-tag" style="background:var(--gold);color:var(--navy)">partner_profile.yaml</span>
+      <h3 style="margin-top:10px">Who are the partners and what do they know?</h3>
+      <p style="font-size:14px">Defines the three partners and their sector expertise. Each partner entry contains:</p>
+      <ul style="font-size:13px;color:var(--muted)">
+        <li>High and medium NACE division codes for their sectors</li>
+        <li>Italian and English keywords that signal a match</li>
+      </ul>
+      <p style="font-size:14px">The file also contains shared settings:</p>
+      <ul style="font-size:13px;color:var(--muted)">
+        <li><strong>Size thresholds</strong> — EBITDA and revenue sweet spot vs. outer range</li>
+        <li><strong>Scoring weights</strong> — how much sector fit vs. size vs. revenue model matters in partner scoring</li>
+        <li><strong>Output thresholds</strong> — minimum partner fit score to appear in Tier 1 vs. Tier 2</li>
+        <li><strong>Hard exclusions</strong> — NACE codes that are always deprioritised</li>
+      </ul>
+      <div class="callout tip" style="margin-top:14px;margin-bottom:0">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <strong>This file is always active</strong>
+          <p>Partner fit runs on every batch. If you want to add yourself as a new partner, update your sector list, or change what counts as a "good fit", just ask Claude Code to update this file.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SECTION 7 — RUNNING IT
+     ══════════════════════════════════════════════════════ -->
+<section id="running">
+  <h2>Running the pipeline</h2>
+
+  <p>Every run uses the same command structure. You always need to be in the <code>Source_Workflow</code> folder in Terminal first.</p>
+
+  <h3>Standard full run</h3>
+  <div class="code-label">Terminal</div>
+  <div class="code-block">
+    <pre><span class="cmd">python3 run_pipeline.py</span> <span class="flag">--orbis</span> <span class="val">my_orbis_export.xlsx</span> <span class="flag">--master-db</span> <span class="val">master_database.csv</span></pre>
+  </div>
+
+  <h3>With a niche focus</h3>
+  <div class="code-label">Terminal</div>
+  <div class="code-block">
+    <pre><span class="cmd">python3 run_pipeline.py</span> <span class="flag">--orbis</span> <span class="val">my_orbis_export.xlsx</span> <span class="flag">--master-db</span> <span class="val">master_database.csv</span> <span class="flag">--niche</span> <span class="val">TIC</span></pre>
+  </div>
+
+  <h3>Fast preview run (no website scraping, instant)</h3>
+  <div class="code-label">Terminal</div>
+  <div class="code-block">
+    <pre><span class="cmd">python3 run_pipeline.py</span> <span class="flag">--orbis</span> <span class="val">my_orbis_export.xlsx</span> <span class="flag">--master-db</span> <span class="val">master_database.csv</span> <span class="flag">--skip-website --no-rationale</span>
+<span class="comment"># Finishes in under a minute. Good for a first-pass size check.</span></pre>
+  </div>
+
+  <h3>Limit to a subset (for testing)</h3>
+  <div class="code-label">Terminal</div>
+  <div class="code-block">
+    <pre><span class="cmd">python3 run_pipeline.py</span> <span class="flag">--orbis</span> <span class="val">my_orbis_export.xlsx</span> <span class="flag">--master-db</span> <span class="val">master_database.csv</span> <span class="flag">--limit</span> <span class="val">20</span>
+<span class="comment"># Only processes the first 20 companies in the website step.</span></pre>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-icon">💡</div>
+    <div class="callout-body">
+      <strong>File paths — if your files are not in the Source_Workflow folder</strong>
+      <p>You can give the full path to any file anywhere on your computer. For example: <code>--orbis ~/Desktop/Sourcing/June_TIC_export.xlsx</code>. The pipeline never moves or modifies your input files.</p>
+    </div>
+  </div>
+
+  <h3>All available options</h3>
+  <table>
+    <thead><tr><th>Flag</th><th>What it does</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>--orbis</code></td><td>Path to your Orbis/AIDA export (.xlsx)</td><td><em>Required</em></td></tr>
+      <tr><td><code>--master-db</code></td><td>Path to your master database (.csv or .xlsx)</td><td><em>Required</em></td></tr>
+      <tr><td><code>--niche</code></td><td>Niche key from niche_config.json — adds niche annotation and NACE flag</td><td>None (not applied)</td></tr>
+      <tr><td><code>--skip-website</code></td><td>Skip Step 4 entirely — no website scraping</td><td>Off (scraping runs)</td></tr>
+      <tr><td><code>--no-rationale</code></td><td>Skip Claude rationale generation in Step 5</td><td>Off (rationales run)</td></tr>
+      <tr><td><code>--limit N</code></td><td>Cap the number of companies processed in Steps 4 and 5</td><td>No limit</td></tr>
+      <tr><td><code>--output-dir</code></td><td>Where to save the run folder</td><td><code>pipeline_output/</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>What happens while it runs</h3>
+  <p>The Terminal will print live progress for each step. You will see something like:</p>
+  <div class="code-block">
+    <pre><span class="comment">══════════════════════════════════════════════════════════════
+  SEARCH FUND SCREENING PIPELINE
+══════════════════════════════════════════════════════════════
+  Run timestamp  : 2026-06-25_14-32
+  Orbis file     : June_TIC_export.xlsx
+  Master DB      : master_database.csv
+  Output folder  : pipeline_output/2026-06-25_14-32
+  Niche          : TIC
+══════════════════════════════════════════════════════════════</span>
+<span class="cmd">──────────────────────────────────────────────────────────────
+  STEP 1 — Import &amp; classify
+──────────────────────────────────────────────────────────────
+  Loaded 247 rows from June_TIC_export.xlsx
+  Removed 31 duplicates (already in master database)
+  Step 1 complete: 216 companies → step1_processed.xlsx
+
+──────────────────────────────────────────────────────────────
+  STEP 2 — Score companies
+──────────────────────────────────────────────────────────────
+  Scoring 216 companies...
+  Step 2 complete: 216 scored → step2_scored.xlsx</span></pre>
+  </div>
+
+  <p>When it finishes, the Terminal prints a summary showing how many companies are in each tier and where the output file lives.</p>
+
+  <div class="callout tip">
+    <div class="callout-icon">💡</div>
+    <div class="callout-body">
+      <strong>Every run is saved separately</strong>
+      <p>Outputs are always saved in a timestamped subfolder like <code>pipeline_output/2026-06-25_14-32/</code>. Previous runs are never overwritten. You can always go back to any earlier batch.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SECTION 8 — THE OUTPUT
+     ══════════════════════════════════════════════════════ -->
+<section id="output">
+  <h2>Reading the output</h2>
+
+  <p>The output is a single Excel file: <code>step5_final_output.xlsx</code>. Open it like any other spreadsheet. It has six tabs.</p>
+
+  <h3>The four tier sheets</h3>
+
+  <div class="tier-grid">
+    <div class="tier-card tier1">
+      <span class="tier-threshold">Score ≥ 70 · Cap: top 20</span>
+      <h3>Tier 1 — Send outreach now</h3>
+      <p>These companies passed every quality gate. They have strong financials, likely recurring revenue, and clean ownership. The pipeline has written a rationale for each one explaining why it is interesting. These are the companies to email this week.</p>
+    </div>
+    <div class="tier-card tier2">
+      <span class="tier-threshold">Score ≥ 55 · Cap: top 30</span>
+      <h3>Tier 2 — Monitor</h3>
+      <p>Good companies that fell just short of Tier 1 — usually due to a weaker margin, slower growth, or slightly less clean ownership. Worth tracking. If the Tier 1 list is exhausted, move here next.</p>
+    </div>
+    <div class="tier-card tier3">
+      <span class="tier-threshold">Everything else</span>
+      <h3>Tier 3 — Manual review needed</h3>
+      <p>Companies where the pipeline could not reach a confident conclusion — usually because the website failed to scrape, or the website text gave no revenue signal. These need a 5-minute human check before deciding.</p>
+    </div>
+    <div class="tier-card tier4">
+      <span class="tier-threshold">Hard excluded</span>
+      <h3>Tier 4 — Excluded</h3>
+      <p>Companies with a structural deal-breaker — typically overleveraged (net debt so high the company cannot be financed without restructuring). Do not pursue.</p>
+    </div>
+  </div>
+
+  <h3>The Dashboard tab</h3>
+  <p>The first tab in the Excel is the Dashboard. It gives you a one-page summary of the entire batch:</p>
+  <ul>
+    <li><strong>Pipeline funnel bar</strong> — from original download to companies in pipeline, showing how many dropped at each stage</li>
+    <li><strong>Tier summary</strong> — counts and percentages per tier, plus duplicates removed</li>
+    <li><strong>Revenue model distribution</strong> — breakdown of contractual, non-contractual, repeat, and transactional companies</li>
+    <li><strong>EBITDA margin quality buckets</strong> — how many companies fall below 10%, in the 10–30% sweet spot, and above 30%</li>
+    <li><strong>Recurring revenue gate</strong> — does the batch meet the ≥60% recurring threshold from academic research?</li>
+    <li><strong>IESE benchmarks comparison</strong> — how does your batch compare to the IESE 2024 international search fund study medians?</li>
+    <li><strong>T1 deal range</strong> — indicative EV range (at 5× and 7× EBITDA) for each Tier 1 company</li>
+  </ul>
+
+  <h3>The All_Scored tab</h3>
+  <p>A complete dump of every company with every score, flag, and data point the pipeline computed. Use this if you want to filter or sort differently from the tier structure, or export to HubSpot.</p>
+
+  <div class="callout info">
+    <div class="callout-icon">ℹ️</div>
+    <div class="callout-body">
+      <strong>Key columns to know in Tier 1 and Tier 2 sheets</strong>
+      <p><code>step5_score</code> — the final composite score out of 100. <code>best_partner_match</code> — which partner this company fits best. <code>revenue_model</code> — what the website revealed about revenue type. <code>step5_score_breakdown</code> — shows the individual component scores so you can see exactly why a company ranked where it did. <code>rationale</code> — Claude's written summary for Tier 1 companies.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SECTION 9 — CUSTOMISING WITH CLAUDE CODE
+     ══════════════════════════════════════════════════════ -->
+<section id="customising">
+  <h2>Customising with Claude Code</h2>
+
+  <p>This is the most important section for making the pipeline work for your specific search. The pipeline is a strong default — but your sourcing will improve significantly when you adapt it to your niche, your size criteria, and your sector knowledge.</p>
+
+  <p>You do not need to understand Python to make changes. Claude Code reads the code, understands it, and makes changes based on your plain-English description. Your job is to describe <em>what</em> you want changed, not <em>how</em> to change it.</p>
+
+  <h3>Opening Claude Code</h3>
+  <ul class="steps-list">
+    <li>
+      <div class="step-n">1</div>
+      <div class="step-content">
+        <h3>Install Claude Code</h3>
+        <p>Install it from the terminal:</p>
+        <div class="code-block"><pre><span class="cmd">npm install -g @anthropic-ai/claude-code</span></pre></div>
+        <p>(If you don't have npm: install Node.js from <strong>nodejs.org</strong> first, then re-run the above.)</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-n">2</div>
+      <div class="step-content">
+        <h3>Navigate to the Source_Workflow folder</h3>
+        <div class="code-block"><pre><span class="cmd">cd ~/Desktop/source-workflow/Source_Workflow</span></pre></div>
+      </div>
+    </li>
+    <li>
+      <div class="step-n">3</div>
+      <div class="step-content">
+        <h3>Start Claude Code</h3>
+        <div class="code-block"><pre><span class="cmd">claude</span></pre></div>
+        <p>A prompt appears. You are now talking to Claude Code, which can read and edit every file in the folder. Type your request and press Enter.</p>
+      </div>
+    </li>
+  </ul>
+
+  <div class="callout important">
+    <div class="callout-icon">⭐</div>
+    <div class="callout-body">
+      <strong>The golden principle: describe what you want, not how to do it</strong>
+      <p>Claude Code understands the codebase. You do not need to know which file to edit or how the code works. Just describe the business change you want — "I want the minimum EBITDA to be €800k instead of €600k" — and Claude Code will find the right place to make the change.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <h3 id="prompt-recipes">Prompt recipes — common changes</h3>
+  <p>Here are examples of real changes you might want to make, and exactly how to ask for them.</p>
+
+  <!-- Recipe 1 -->
+  <div class="prompt-example">
+    <div class="prompt-header">
+      <span>🎯</span> Adjusting the size thresholds
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-user">"I want to raise the minimum EBITDA threshold to €800k — anything below that is too small for us to get excited about. Also the maximum should be €7M not €9M because we don't want to compete with PE."</div>
+      <div class="prompt-claude">Claude Code will update <code>partner_profile.yaml</code> (shared size thresholds) and <code>step2_score.py</code> (the size scoring function) to reflect these new ranges, and explain what changed.</div>
+    </div>
+  </div>
+
+  <!-- Recipe 2 -->
+  <div class="prompt-example">
+    <div class="prompt-header">
+      <span>🏭</span> Adding a new niche
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-user">"I want to add a new niche called dental_practices. These are private dental clinics in Italy with recurring patient relationships. The relevant NACE codes are 8621 and 8690. Key Italian words to look for are: studio dentistico, odontoiatria, impianti, igiene dentale, piano di trattamento, fidelizzazione paziente. The indicative score range should be 70–78."</div>
+      <div class="prompt-claude">Claude Code will add the new entry to <code>niche_config.json</code> with the right structure, so you can immediately use <code>--niche dental_practices</code> on your next run.</div>
+    </div>
+  </div>
+
+  <!-- Recipe 3 -->
+  <div class="prompt-example">
+    <div class="prompt-header">
+      <span>👤</span> Updating a partner profile
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-user">"I want to add industrial laundry services to Pete's sectors — NACE division 96. The relevant keywords are: lavanderia industriale, noleggio biancheria, hospitality laundry, contract laundry."</div>
+      <div class="prompt-claude">Claude Code will add NACE division 96 to Pete's <code>sectors_medium</code> list in <code>partner_profile.yaml</code> and add the keywords to <code>keywords_high</code>, making Pete's fit scores reflect this new area going forward.</div>
+    </div>
+  </div>
+
+  <!-- Recipe 4 -->
+  <div class="prompt-example">
+    <div class="prompt-header">
+      <span>⚖️</span> Changing scoring weights
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-user">"I think margin is more important than we are currently giving it credit for. Can you make margin have a higher weight than revenue quality? I want margin to be the top priority."</div>
+      <div class="prompt-claude">Claude Code will update the <code>WEIGHTS</code> dictionary in <code>step2_score.py</code>, swapping the weights for <code>margin</code> and <code>revenue_quality</code>, and confirm the change with the new values.</div>
+    </div>
+  </div>
+
+  <!-- Recipe 5 -->
+  <div class="prompt-example">
+    <div class="prompt-header">
+      <span>📊</span> Changing tier thresholds
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-user">"Our Tier 1 is too big — we're getting 20 companies every batch and we can only realistically email 10 per week. Can you lower the Tier 1 threshold to 75 and reduce the cap to 10?"</div>
+      <div class="prompt-claude">Claude Code will update <code>TIER1_SCORE_MIN</code> and <code>TIER1_CAP</code> in <code>step5_final_output.py</code>.</div>
+    </div>
+  </div>
+
+  <!-- Recipe 6 -->
+  <div class="prompt-example">
+    <div class="prompt-header">
+      <span>🌍</span> Changing the geography focus
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-user">"I'm starting to look at Spain — Catalonia and Madrid specifically. I want the pipeline to work with Spanish NACE/CNAE codes and detect Spanish revenue keywords (contrato de mantenimiento, cuota mensual, servicio recurrente, etc.). The website scraper should handle Spanish language websites too."</div>
+      <div class="prompt-claude">Claude Code will update the revenue keyword lists in <code>step4_website_screener.py</code> and <code>step2_score.py</code>, and explain what additional adjustments might be needed for the new geography.</div>
+    </div>
+  </div>
+
+  <!-- Recipe 7 -->
+  <div class="prompt-example">
+    <div class="prompt-header">
+      <span>🚫</span> Adding a hard exclusion
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-user">"I want to automatically exclude all real estate companies — NACE division 68. They keep appearing in exports because their EBITDA margins look great but they are obviously not acquisition targets for us."</div>
+      <div class="prompt-claude">Claude Code will add NACE division 68 to the <code>hard_exclusions.nace_codes</code> list in <code>partner_profile.yaml</code>.</div>
+    </div>
+  </div>
+
+  <!-- Recipe 8 -->
+  <div class="prompt-example">
+    <div class="prompt-header">
+      <span>📋</span> Adding a column to the output
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-user">"I want to see the company's city/region in Tier 1 and Tier 2 — right now it's not showing. Can you add it next to the company name?"</div>
+      <div class="prompt-claude">Claude Code will find the location column in the data schema and add it to the <code>tier12_cols_base</code> list in <code>step5_final_output.py</code>.</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <h3 id="golden-rules">Tips for talking to Claude Code well</h3>
+
+  <div class="card-grid">
+    <div class="card small">
+      <h3 style="color:var(--green)">✓ Be specific about numbers</h3>
+      <p style="font-size:13px">Instead of "make the EBITDA threshold a bit higher", say "change the minimum EBITDA to €900k". Specific numbers produce precise changes.</p>
+    </div>
+    <div class="card small">
+      <h3 style="color:var(--green)">✓ Describe the outcome you want</h3>
+      <p style="font-size:13px">Say "I want fewer companies in Tier 1" not "change the threshold variable". Describe what you want to achieve — Claude Code figures out the how.</p>
+    </div>
+    <div class="card small">
+      <h3 style="color:var(--green)">✓ Give context for unusual changes</h3>
+      <p style="font-size:13px">If you want to score something differently, briefly explain why. "We've found that companies in sector X are always transactional regardless of their NACE code — can we penalise them?" gives Claude Code better context.</p>
+    </div>
+    <div class="card small">
+      <h3 style="color:var(--green)">✓ Ask for an explanation first if unsure</h3>
+      <p style="font-size:13px">Before making a change, ask "explain how the margin scoring works right now" to understand what you are changing and confirm it is what you meant.</p>
+    </div>
+    <div class="card small">
+      <h3 style="color:var(--red)">✗ Do not worry about which file to edit</h3>
+      <p style="font-size:13px">Never feel you need to say "edit step2_score.py line 374". Just describe the change — Claude Code knows where everything lives.</p>
+    </div>
+    <div class="card small">
+      <h3 style="color:var(--red)">✗ Do not accept changes you do not understand</h3>
+      <p style="font-size:13px">Always ask "can you show me what you changed and explain it in plain English?" after any edit. You should understand every change to the pipeline.</p>
+    </div>
+  </div>
+
+  <div class="callout important">
+    <div class="callout-icon">⭐</div>
+    <div class="callout-body">
+      <strong>After any change — re-run the pipeline on a small test batch</strong>
+      <p>Use <code>--limit 20 --skip-website --no-rationale</code> to run a fast check on your last Orbis export. Make sure the output looks sensible before committing to a full run. This only takes about 30 seconds.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SECTION 10 — QUICK REFERENCE
+     ══════════════════════════════════════════════════════ -->
+<section id="quickref">
+  <h2>Quick reference</h2>
+
+  <h3>Typical weekly workflow</h3>
+  <ul class="steps-list">
+    <li>
+      <div class="step-n">1</div>
+      <div class="step-content">
+        <h3>Export from Orbis</h3>
+        <p>Apply your financial and industry filters in Orbis. Export to Excel. Save the file somewhere sensible (e.g. <code>~/Desktop/Sourcing/</code>).</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-n">2</div>
+      <div class="step-content">
+        <h3>Run the pipeline</h3>
+        <p>Open Terminal. Navigate to <code>Source_Workflow</code>. Run:</p>
+        <div class="code-block"><pre><span class="cmd">python3 run_pipeline.py</span> <span class="flag">--orbis</span> <span class="val">~/Desktop/Sourcing/june_tic.xlsx</span> <span class="flag">--master-db</span> <span class="val">~/Desktop/master_database.csv</span> <span class="flag">--niche</span> <span class="val">TIC</span></pre></div>
+        <p>Walk away. Come back in 15 minutes.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-n">3</div>
+      <div class="step-content">
+        <h3>Open the output</h3>
+        <p>The file is at <code>pipeline_output/[timestamp]/step5_final_output.xlsx</code>. Start with the Dashboard tab for context, then move to Tier 1.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-n">4</div>
+      <div class="step-content">
+        <h3>Review Tier 1</h3>
+        <p>For each Tier 1 company: read the rationale, check the website briefly, confirm the revenue model makes sense. Approve or skip.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-n">5</div>
+      <div class="step-content">
+        <h3>Spot-check Tier 3</h3>
+        <p>Tier 3 companies have a <code>manual_review_flag</code> column. <code>scrape_failed</code> means the website was unreachable — look it up manually. <code>website_too_thin</code> means the site had no useful text — quick manual check of what they do.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-n">6</div>
+      <div class="step-content">
+        <h3>Add approved companies to HubSpot</h3>
+        <p>Export the Tier 1 list and use it to create/enrich HubSpot contacts and enrol them in the email sequence.</p>
+      </div>
+    </li>
+  </ul>
+
+  <hr class="divider">
+
+  <h3>If something goes wrong</h3>
+  <table>
+    <thead><tr><th>What you see</th><th>What it means</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>ANTHROPIC_API_KEY is not set</code></td>
+        <td>Your API key is missing from the environment</td>
+        <td>Run <code>source ~/.zshrc</code> in Terminal, then retry</td>
+      </tr>
+      <tr>
+        <td><code>File not found: my_export.xlsx</code></td>
+        <td>The file path you typed is wrong</td>
+        <td>Drag the file into the Terminal window to get the exact path automatically</td>
+      </tr>
+      <tr>
+        <td>Step 4 is very slow or keeps failing</td>
+        <td>Rate limits or network issues with website scraping</td>
+        <td>Add <code>--limit 50</code> to process fewer companies, or use <code>--skip-website</code> for a faster run</td>
+      </tr>
+      <tr>
+        <td>All companies land in Tier 3</td>
+        <td>Tier 1 and 2 thresholds may be too high for this batch, or Step 4 failed for most sites</td>
+        <td>Ask Claude Code to lower the Tier 1 threshold temporarily, or check the All_Scored tab for score distribution</td>
+      </tr>
+      <tr>
+        <td>Something else breaks unexpectedly</td>
+        <td>—</td>
+        <td>Copy the error message from Terminal and paste it into Claude Code: "I got this error — what is going wrong and how do I fix it?"</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     FOOTER
+     ══════════════════════════════════════════════════════ -->
+<div style="margin-top:60px;padding:28px 32px;background:var(--navy);border-radius:var(--radius);color:rgba(255,255,255,0.6);font-size:13px;">
+  <div style="color:var(--white);font-weight:700;margin-bottom:4px;">Source Workflow · Search Fund Sourcing Pipeline</div>
+  <div>Built for the search fund. Questions, bugs, or change requests → open Claude Code and describe what you need.</div>
+  <div style="margin-top:12px;display:flex;gap:24px;flex-wrap:wrap;">
+    <span><span style="color:var(--gold)">Pipeline version</span> · June 2026</span>
+    <span><span style="color:var(--gold)">Partners</span> · Briano · Pete · JP</span>
+    <span><span style="color:var(--gold)">Maintained by</span> · Giulio</span>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+  // Sidebar active link highlighting on scroll
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const links = document.querySelectorAll('.sidebar a');
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const match = document.querySelector(`.sidebar a[href="#${e.target.id}"]`);
+        if (match) match.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
