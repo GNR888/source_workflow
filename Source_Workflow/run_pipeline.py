@@ -428,6 +428,19 @@ def main() -> None:
     outputs.append(("Step 5 — final output", step5_out))
     steps_run.append("Step 5")
 
+    # ── STEP 5b: Dashboard ─────────────────────────────────────────────────────
+    rc = run_step(
+        "STEP 5b — Dashboard",
+        [python, SCRIPTS_DIR / "step5_dashboard.py",
+         "--input", str(step5_out)],
+        run_dir,
+    )
+    if rc != 0:
+        print(f"\nWARNING: Dashboard generation failed (exit {rc}) — pipeline output is still valid",
+              flush=True)
+    else:
+        steps_run.append("Step 5b")
+
     # ── Final summary ──────────────────────────────────────────────────────────
     elapsed       = datetime.now() - start_time
     total_seconds = int(elapsed.total_seconds())
